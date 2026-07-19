@@ -8,6 +8,17 @@ import { z } from 'zod';
 
 const MagRange = z.tuple([z.number().positive(), z.number().positive()]);
 
+/**
+ * アフィリエイト/検索URLは https:// で始まるか空文字のみ許可する。
+ * 運用者が誤って javascript: や http:（非HTTPS）URLを投入しても、
+ * ビルド時(validate:data / getBinoculars)で弾き、href に流入させない。
+ */
+const httpsOrEmpty = z
+  .string()
+  .refine((v) => v === '' || /^https:\/\//i.test(v), {
+    message: 'URLは https:// で始めるか空文字にしてください（javascript:・非HTTPSは不可）',
+  });
+
 const BaseFields = {
   magnificationRange: MagRange,
   isImageStabilized: z.boolean().default(false),
@@ -20,9 +31,9 @@ export const ProductEntrySchema = z.object({
   type: z.literal('product'),
   ...BaseFields,
   productName: z.string(),
-  /** プレースホルダ可（運用者が差し替え） */
-  affiliateUrlAmazon: z.string().default(''),
-  affiliateUrlRakuten: z.string().default(''),
+  /** プレースホルダ可（運用者が差し替え）。空 or https:// のみ */
+  affiliateUrlAmazon: httpsOrEmpty.default(''),
+  affiliateUrlRakuten: httpsOrEmpty.default(''),
   priceBand: z.string().default(''),
 });
 export type ProductEntry = z.infer<typeof ProductEntrySchema>;
@@ -47,8 +58,8 @@ export const BinocularsDataSchema = z.object({
   affiliate: z.object({
     amazonTag: z.string().default(''),
     rakutenScid: z.string().default(''),
-    amazonSearchBase: z.string().default('https://www.amazon.co.jp/s'),
-    rakutenSearchBase: z.string().default('https://search.rakuten.co.jp/search/mall/'),
+    amazonSearchBase: httpsOrEmpty.default('https://www.amazon.co.jp/s'),
+    rakutenSearchBase: httpsOrEmpty.default('https://search.rakuten.co.jp/search/mall/'),
   }),
   entries: z.array(BinocularEntrySchema),
 });

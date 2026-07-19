@@ -44,6 +44,20 @@ export default function ViewerApp({
     return decodeState(new URLSearchParams(window.location.search));
   }, []);
 
+  // 直近の保存状態はマウント時点で1度だけ取り込む（URL同期の副作用で上書きされる前に確保）
+  const [savedSnapshot] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    try {
+      return localStorage.getItem(`seatview:last:${venue.id}`) || null;
+    } catch {
+      return null;
+    }
+  });
+  // クエリ無しで開いたときだけ復元を提案（マウント時のsearchで判定）
+  const [openedWithoutQuery] = useState<boolean>(
+    () => typeof window !== 'undefined' && !window.location.search,
+  );
+
   const [patternId, setPatternId] = useState<string>(
     initial.stage ?? venue.defaultStagePatternId ?? venue.stagePatterns[0].id,
   );
@@ -107,11 +121,21 @@ export default function ViewerApp({
     );
   }, [currentSeatPos, standing, performerPos, heightCm, model]);
 
-  // パターン変更で選択ブロックが消えたら座席選択をクリア、演者をリセット
+  // パターン変更で選択ブロックが消えた/寸法が変わって範囲外になったら座席選択をクリア
   useEffect(() => {
     const blocks = area === 'arena' ? model.arenaBlocks : model.standBlocks;
-    if (blockId && !blocks.some((b) => b.id === blockId)) {
+    const block = blocks.find((b) => b.id === blockId);
+    if (blockId && !block) {
+      // ブロック自体が消えた
       setBlockId(undefined);
+      setRow(undefined);
+      setSeat(undefined);
+      if (viewMode === 'seat') setViewMode('orbit');
+    } else if (
+      block &&
+      ((row != null && row > block.rows) || (seat != null && seat > block.seatsPerRow))
+    ) {
+      // 同名ブロックだが列数/席数が縮み、現在の列・席が範囲外になった
       setRow(undefined);
       setSeat(undefined);
       if (viewMode === 'seat') setViewMode('orbit');
@@ -140,12 +164,17 @@ export default function ViewerApp({
     }
   }, [seatResolved, area, blockId, row, seat]);
 
-  // FOV: 双眼鏡プレビュー
-  useEffect(() => {
-    if (previewMag && previewMag > 1) {
-      setFov(Math.max(8, BASE_SEAT_FOV / previewMag));
-    }
-  }, [previewMag]);
+  // 双眼鏡プレビューのON/OFF。FOVもここで確定させ、OFF時に肉眼FOVへ確実に戻す
+  const toggleBinocularPreview = useCallback((mag: number) => {
+    setPreviewMag((cur) => {
+      if (cur) {
+        setFov(BASE_SEAT_FOV);
+        return null;
+      }
+      setFov(Math.max(8, BASE_SEAT_FOV / mag));
+      return mag;
+    });
+  }, []);
 
   // ── URL 同期（FR-10）+ localStorage 保存 ──
   useEffect(() => {
@@ -227,7 +256,7 @@ export default function ViewerApp({
 
   const restoreLast = () => {
     try {
-      const qs = localStorage.getItem(`seatview:last:${venue.id}`);
+      const qs = savedSnapshot;
       if (!qs) return;
       const s = decodeState(new URLSearchParams(qs));
       if (s.stage) setPatternId(s.stage);
@@ -244,15 +273,8 @@ export default function ViewerApp({
       /* ignore */
     }
   };
-  const hasNoQuery = typeof window !== 'undefined' && !window.location.search;
-  const hasSaved =
-    typeof window !== 'undefined' && !!(() => {
-      try {
-        return localStorage.getItem(`seatview:last:${venue.id}`);
-      } catch {
-        return null;
-      }
-    })();
+  const hasNoQuery = openedWithoutQuery;
+  const hasSaved = !!savedSnapshot;
 
   return (
     <div className="viewer">
@@ -319,9 +341,7 @@ export default function ViewerApp({
           <div className="preview-ctl">
             <button
               className={`chip ${previewMag ? 'is-on' : ''}`}
-              onClick={() =>
-                setPreviewMag((v) => (v ? null : measurement.binocular.sampleMagnification))
-              }
+              onClick={() => toggleBinocularPreview(measurement.binocular.sampleMagnification)}
             >
               {previewMag ? '肉眼に戻す' : `${measurement.binocular.sampleMagnification}倍でプレビュー`}
             </button>
