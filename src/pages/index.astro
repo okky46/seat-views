@@ -1,0 +1,147 @@
+---
+import Base from '@/layouts/Base.astro';
+import { getAllVenues } from '@/lib/venues';
+import { copy } from '@/config/copy';
+
+const venues = getAllVenues();
+---
+
+<Base title={`${copy.siteName} — ${copy.tagline}`}>
+  <section class="hero">
+    <h1>座席番号だけで、<br />その席からの見え方を3Dで。</h1>
+    <p class="hero__lead">
+      ライブ会場の座席ビュー3Dシミュレーター（非公式）。ステージ配置・照明・双眼鏡の推奨倍率まで、当落後の下見に。
+    </p>
+  </section>
+
+  <section>
+    <h2 class="section-h">対応会場</h2>
+    <ul class="venue-grid">
+      {
+        venues.map((v, i) => (
+          <>
+            <li class="venue-card">
+              <a href={`/venue/${v.id}/`}>
+                <div class="venue-card__shape" data-shape={v.floor.shape} />
+                <div class="venue-card__body">
+                  <div class="venue-card__name">{v.name}</div>
+                  <div class="venue-card__loc">{v.location}</div>
+                  <div class="venue-card__meta">
+                    <span>キャパ {v.capacity.toLocaleString()}</span>
+                    <span>ステージ{v.stagePatterns.length}パターン</span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            {i === 0 && venues.length > 1 && (
+              <li class="venue-card venue-card--ad">
+                <div class="ad-slot" style="min-height:120px;height:120px;">
+                  <div class="ad-slot__placeholder">
+                    <span class="ad-slot__tag">広告</span>
+                    <span>インフィード広告枠</span>
+                  </div>
+                </div>
+              </li>
+            )}
+          </>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="disclaimer-box">
+    <p>{copy.disclaimerLong}</p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 24px 0 12px;
+  }
+  .hero h1 {
+    font-size: 28px;
+    line-height: 1.3;
+    margin: 0 0 12px;
+  }
+  .hero__lead {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .section-h {
+    font-size: 20px;
+    margin: 24px 0 12px;
+  }
+  .venue-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .venue-card {
+    background: var(--panel);
+    border: 1px solid #2a2e40;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .venue-card a {
+    text-decoration: none;
+    color: var(--text);
+    display: block;
+  }
+  .venue-card__shape {
+    height: 120px;
+    background: radial-gradient(circle at 50% 40%, #26304d, #10121c);
+    position: relative;
+  }
+  .venue-card__shape::after {
+    content: '';
+    position: absolute;
+    inset: 30px;
+    border: 2px solid var(--accent-2);
+    opacity: 0.6;
+  }
+  .venue-card__shape[data-shape='oval']::after {
+    border-radius: 50%;
+  }
+  .venue-card__shape[data-shape='fan']::after {
+    border-radius: 50% 50% 8px 8px;
+  }
+  .venue-card__shape[data-shape='octagon']::after {
+    clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  }
+  .venue-card__body {
+    padding: 12px 14px 16px;
+  }
+  .venue-card__name {
+    font-weight: 800;
+    font-size: 17px;
+  }
+  .venue-card__loc {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 2px 0 8px;
+  }
+  .venue-card__meta {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--accent-3);
+  }
+  .venue-card--ad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .disclaimer-box {
+    margin: 30px 0;
+    padding: 14px;
+    border: 1px solid #2a2e40;
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+</style>

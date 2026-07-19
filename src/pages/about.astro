@@ -1,0 +1,48 @@
+---
+import Base from '@/layouts/Base.astro';
+import { copy } from '@/config/copy';
+---
+
+<Base title={`About — ${copy.siteName}`}>
+  <article class="prose">
+    <h1>{copy.siteName} について</h1>
+    <p>
+      {copy.siteName} は、ライブ会場の座席からステージがどう見えるかを3Dで確認できる非公式のシミュレーターです。
+      チケットの当落後・リセール購入検討時・遠征判断時に、座席番号を入力するだけで、その席からの視界・演者の見かけサイズ・ステージまでの距離・双眼鏡の推奨倍率を数秒で把握できます。
+    </p>
+    <h2>特徴</h2>
+    <ul>
+      <li>会場全体を3Dで俯瞰し、座席ブロックを直接タップして選択できます。</li>
+      <li>座席番号（ブロック・列・席番号）から一人称の座席視点に切り替わります。</li>
+      <li>ステージ配置パターン（エンド／花道／センター等）を切り替えて見え方の違いを比較できます。</li>
+      <li>演者ダミーの身長を変えて、見かけのサイズ感と双眼鏡の推奨倍率を確認できます。</li>
+    </ul>
+    <h2>データについて</h2>
+    <p>
+      3Dモデルは公開情報（建築寸法、施設概要、収容人数、公開されている座席図の構造読み取り、過去公演の参加者報告等）に基づく近似・推定です。
+      会場ごとにパラメトリックな寸法データからモデルを生成しており、座席位置の推測精度を最優先しています。
+    </p>
+    <p class="muted">{copy.disclaimerLong}</p>
+  </article>
+</Base>
+
+<style>
+  .prose {
+    max-width: 720px;
+    line-height: 1.8;
+  }
+  .prose h1 {
+    font-size: 26px;
+  }
+  .prose h2 {
+    font-size: 19px;
+    margin-top: 28px;
+  }
+  .prose .muted {
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid #2a2e40;
+    padding-top: 14px;
+    margin-top: 24px;
+  }
+</style>
