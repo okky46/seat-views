@@ -508,6 +508,11 @@ input[type='range'] {
   z-index: 4;
   font-size: 13px;
 }
+.restore__actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
 .onboard {
   position: fixed;
   inset: 0;

@@ -28,7 +28,10 @@ export type Curve = z.infer<typeof CurveSchema>;
 /** 座席ブロック（直線 or 湾曲） */
 export const BlockSchema = z.object({
   id: z.string(),
-  /** ブロック1列目1番席の座席座標 [x,y,z] */
+  /**
+   * 直線ブロック: 1列目1番席の座席座標 [x,y,z]（§4.3）。
+   * 湾曲ブロック: x/z は curve から決まるため使用されず、origin[1]（y）= 座面高の基準のみ有効。
+   */
   origin: Vec3,
   /** ブロック正面方向(度, +z基準)。座席が向く方向 */
   facing: z.number(),

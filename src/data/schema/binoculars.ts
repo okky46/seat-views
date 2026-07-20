@@ -9,15 +9,42 @@ import { z } from 'zod';
 const MagRange = z.tuple([z.number().positive(), z.number().positive()]);
 
 /**
- * アフィリエイト/検索URLは https:// で始まるか空文字のみ許可する。
- * 運用者が誤って javascript: や http:（非HTTPS）URLを投入しても、
+ * アフィリエイト/検索URLの許可ホスト（Amazon / 楽天の登録可能ドメイン）。
+ * サブドメイン（www., hb.afl.rakuten.co.jp 等）も許可する。運用で他モールを使う場合はここに追加。
+ */
+export const AFFILIATE_HOST_ALLOWLIST = [
+  'amazon.co.jp',
+  'amazon.com',
+  'amzn.to',
+  'amzn.asia',
+  'rakuten.co.jp',
+  'r10.to',
+] as const;
+
+/**
+ * アフィリエイト/検索URLを厳格に検証する（Codex #D）。
+ * 空文字 or「https:・認証情報なし・許可ホスト」のみ通す。
+ * 運用者が javascript:・http:・`https://user:pass@…`・想定外ホストを投入しても
  * ビルド時(validate:data / getBinoculars)で弾き、href に流入させない。
  */
-const httpsOrEmpty = z
-  .string()
-  .refine((v) => v === '' || /^https:\/\//i.test(v), {
-    message: 'URLは https:// で始めるか空文字にしてください（javascript:・非HTTPSは不可）',
-  });
+export function isAllowedAffiliateUrl(v: string): boolean {
+  if (v === '') return true;
+  let u: URL;
+  try {
+    u = new URL(v);
+  } catch {
+    return false;
+  }
+  if (u.protocol !== 'https:') return false;
+  if (u.username !== '' || u.password !== '') return false; // 認証情報付きは拒否
+  const host = u.hostname.toLowerCase();
+  return AFFILIATE_HOST_ALLOWLIST.some((h) => host === h || host.endsWith('.' + h));
+}
+
+const httpsOrEmpty = z.string().refine(isAllowedAffiliateUrl, {
+  message:
+    'URLは空文字、または https:・認証情報なし・許可ホスト(Amazon/楽天)のみ許可されます',
+});
 
 const BaseFields = {
   magnificationRange: MagRange,

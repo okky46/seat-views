@@ -93,6 +93,7 @@ export default function ViewerApp({
   const [sheet, setSheet] = useState<SheetHeight>('half');
   const [toast, setToast] = useState<string | null>(null);
   const [onboard, setOnboard] = useState(false);
+  const [restoreHidden, setRestoreHidden] = useState(false);
 
   // 演者位置
   const performerPos: Vec3 = useMemo(() => {
@@ -177,6 +178,9 @@ export default function ViewerApp({
   }, []);
 
   // ── URL 同期（FR-10）+ localStorage 保存 ──
+  // 初回マウント（クエリ無し＋保存済みあり）では localStorage を書かない。
+  // ユーザーが操作/復元して状態が変わるまで、既存の保存状態を上書きしない（Codex #C）。
+  const persistedOnce = useRef(false);
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const state: ViewState = {
@@ -194,12 +198,18 @@ export default function ViewerApp({
     const qs = encodeState(state).toString();
     const url = `${window.location.pathname}${qs ? `?${qs}` : ''}`;
     window.history.replaceState(null, '', url);
+
+    if (!persistedOnce.current) {
+      persistedOnce.current = true;
+      // クエリ無しで開き、かつ復元候補が残っているなら初回は保存をスキップ
+      if (openedWithoutQuery && savedSnapshot) return;
+    }
     try {
       localStorage.setItem(`seatview:last:${venue.id}`, qs);
     } catch {
       /* ignore */
     }
-  }, [patternId, area, blockId, row, seat, lightPreset, performerPresetId, heightCm, standing, showCrowd, venue.id]);
+  }, [patternId, area, blockId, row, seat, lightPreset, performerPresetId, heightCm, standing, showCrowd, venue.id, openedWithoutQuery, savedSnapshot]);
 
   // 初回オンボーディング
   useEffect(() => {
@@ -272,6 +282,7 @@ export default function ViewerApp({
     } catch {
       /* ignore */
     }
+    setRestoreHidden(true);
   };
   const hasNoQuery = openedWithoutQuery;
   const hasSaved = !!savedSnapshot;
@@ -348,12 +359,17 @@ export default function ViewerApp({
           </div>
         )}
 
-        {hasNoQuery && hasSaved && (
+        {hasNoQuery && hasSaved && !restoreHidden && (
           <div className="restore">
             前回の続きから見ますか？
-            <button className="btn btn--accent" onClick={restoreLast}>
-              復元
-            </button>
+            <div className="restore__actions">
+              <button className="btn btn--accent" onClick={restoreLast}>
+                復元
+              </button>
+              <button className="btn btn--ghost" onClick={() => setRestoreHidden(true)} aria-label="閉じる">
+                ✕
+              </button>
+            </div>
           </div>
         )}
 

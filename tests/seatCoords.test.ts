@@ -130,6 +130,25 @@ describe('seatPosition (湾曲・arc端点を尊重)', () => {
     const far = seatPosition(curved, { row: 5, seat: 5 });
     expect(Math.hypot(far[0], far[2])).toBeGreaterThan(Math.hypot(near[0], near[2]));
   });
+
+  it('0°を跨ぐ短い弧(350°→10°)は中央席が0°付近に来る（反対側180°に飛ばない）', () => {
+    const b = baseBlock({
+      facing: 0,
+      curve: { centerX: 0, centerZ: 0, radius: 30, arcStartDeg: 350, arcEndDeg: 10 },
+      rows: 1,
+      seatsPerRow: 3,
+      seatNumbering: 'ltr',
+    });
+    // 物理: seat1→350°, seat2→360°(=0°), seat3→370°(=10°)
+    const mid = seatPosition(b, { row: 1, seat: 2 });
+    const angle = (Math.atan2(mid[0], mid[2]) * 180) / Math.PI;
+    expect(Math.abs(angle)).toBeLessThan(1); // ≈0°
+    // 端点も 0°近傍（±10°）に収まる（180°側に飛んでいない）
+    const s1 = seatPosition(b, { row: 1, seat: 1 });
+    const s3 = seatPosition(b, { row: 1, seat: 3 });
+    expect(s1[2]).toBeGreaterThan(0); // z>0 (0°付近)
+    expect(s3[2]).toBeGreaterThan(0);
+  });
 });
 
 describe('allSeatPositions / blockSeatCount', () => {
