@@ -1,0 +1,1192 @@
+{
+  "id": "nippon-budokan",
+  "name": "日本武道館",
+  "nameEn": "Nippon Budokan",
+  "location": "東京都千代田区北の丸公園",
+  "capacity": 14501,
+  "environment": "indoor",
+  "floor": {
+    "shape": "octagon",
+    "width": 80,
+    "depth": 80
+  },
+  "roofHeight": 28,
+  "landmarkNotes": [
+    "正八角形(内径80m=対辺, 視線最長40m)",
+    "銅板葺きの大屋根(玉ねぎ型)＋擬宝珠",
+    "外周8本のH型RC柱",
+    "1階アリーナ＋1階スタンド＋2階スタンド",
+    "大型ビジョン",
+    "PA卓"
+  ],
+  "landmarks": [
+    {
+      "id": "screen-main",
+      "kind": "screen",
+      "label": "大型ビジョン",
+      "pos": [
+        0,
+        8,
+        -43
+      ],
+      "size": [
+        18,
+        8,
+        1
+      ]
+    },
+    {
+      "id": "pa-desk",
+      "kind": "pa",
+      "label": "PA卓",
+      "pos": [
+        0,
+        1,
+        20
+      ],
+      "size": [
+        7,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "roof-apex",
+      "kind": "roof_edge",
+      "label": "大屋根頂部(擬宝珠)",
+      "pos": [
+        0,
+        28,
+        0
+      ],
+      "size": [
+        6,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "pillar-n",
+      "kind": "pillar",
+      "label": "H型柱(北)",
+      "pos": [
+        0,
+        12,
+        -41
+      ],
+      "size": [
+        2,
+        24,
+        2
+      ]
+    },
+    {
+      "id": "pillar-s",
+      "kind": "pillar",
+      "label": "H型柱(南)",
+      "pos": [
+        0,
+        12,
+        41
+      ],
+      "size": [
+        2,
+        24,
+        2
+      ]
+    },
+    {
+      "id": "pillar-e",
+      "kind": "pillar",
+      "label": "H型柱(東)",
+      "pos": [
+        41,
+        12,
+        0
+      ],
+      "size": [
+        2,
+        24,
+        2
+      ]
+    },
+    {
+      "id": "pillar-w",
+      "kind": "pillar",
+      "label": "H型柱(西)",
+      "pos": [
+        -41,
+        12,
+        0
+      ],
+      "size": [
+        2,
+        24,
+        2
+      ]
+    }
+  ],
+  "stands": [
+    {
+      "id": "lower-s",
+      "name": "1階スタンド S",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L1-S",
+          "origin": [
+            0,
+            3.0,
+            0
+          ],
+          "facing": 180,
+          "rows": 12,
+          "seatsPerRow": 38,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.4,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#ff4d8d",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 22.0,
+            "arcStartDeg": 339,
+            "arcEndDeg": 21
+          }
+        }
+      ]
+    },
+    {
+      "id": "lower-se",
+      "name": "1階スタンド SE",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L1-SE",
+          "origin": [
+            0,
+            3.0,
+            0
+          ],
+          "facing": 225,
+          "rows": 12,
+          "seatsPerRow": 38,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.4,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#fb923c",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 22.0,
+            "arcStartDeg": 24,
+            "arcEndDeg": 66
+          }
+        }
+      ]
+    },
+    {
+      "id": "lower-e",
+      "name": "1階スタンド E",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L1-E",
+          "origin": [
+            0,
+            3.0,
+            0
+          ],
+          "facing": 270,
+          "rows": 12,
+          "seatsPerRow": 38,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.4,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#22d3ee",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 22.0,
+            "arcStartDeg": 69,
+            "arcEndDeg": 111
+          }
+        }
+      ]
+    },
+    {
+      "id": "lower-ne",
+      "name": "1階スタンド NE",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L1-NE",
+          "origin": [
+            0,
+            3.0,
+            0
+          ],
+          "facing": 315,
+          "rows": 12,
+          "seatsPerRow": 38,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.4,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#a3e635",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 22.0,
+            "arcStartDeg": 114,
+            "arcEndDeg": 156
+          }
+        }
+      ]
+    },
+    {
+      "id": "lower-n",
+      "name": "1階スタンド N",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L1-N",
+          "origin": [
+            0,
+            3.0,
+            0
+          ],
+          "facing": 0,
+          "rows": 12,
+          "seatsPerRow": 38,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.4,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#facc15",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 22.0,
+            "arcStartDeg": 159,
+            "arcEndDeg": 201
+          }
+        }
+      ]
+    },
+    {
+      "id": "lower-nw",
+      "name": "1階スタンド NW",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L1-NW",
+          "origin": [
+            0,
+            3.0,
+            0
+          ],
+          "facing": 45,
+          "rows": 12,
+          "seatsPerRow": 38,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.4,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#4ade80",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 22.0,
+            "arcStartDeg": 204,
+            "arcEndDeg": 246
+          }
+        }
+      ]
+    },
+    {
+      "id": "lower-w",
+      "name": "1階スタンド W",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L1-W",
+          "origin": [
+            0,
+            3.0,
+            0
+          ],
+          "facing": 90,
+          "rows": 12,
+          "seatsPerRow": 38,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.4,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#818cf8",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 22.0,
+            "arcStartDeg": 249,
+            "arcEndDeg": 291
+          }
+        }
+      ]
+    },
+    {
+      "id": "lower-sw",
+      "name": "1階スタンド SW",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L1-SW",
+          "origin": [
+            0,
+            3.0,
+            0
+          ],
+          "facing": 135,
+          "rows": 12,
+          "seatsPerRow": 38,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.4,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#e879f9",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 22.0,
+            "arcStartDeg": 294,
+            "arcEndDeg": 336
+          }
+        }
+      ]
+    },
+    {
+      "id": "upper-s",
+      "name": "2階スタンド S",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L2-S",
+          "origin": [
+            0,
+            9.0,
+            0
+          ],
+          "facing": 180,
+          "rows": 15,
+          "seatsPerRow": 62,
+          "rowPitch": 0.55,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.55,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#ff4d8d",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 32.0,
+            "arcStartDeg": 339,
+            "arcEndDeg": 21
+          }
+        }
+      ]
+    },
+    {
+      "id": "upper-se",
+      "name": "2階スタンド SE",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L2-SE",
+          "origin": [
+            0,
+            9.0,
+            0
+          ],
+          "facing": 225,
+          "rows": 15,
+          "seatsPerRow": 62,
+          "rowPitch": 0.55,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.55,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#fb923c",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 32.0,
+            "arcStartDeg": 24,
+            "arcEndDeg": 66
+          }
+        }
+      ]
+    },
+    {
+      "id": "upper-e",
+      "name": "2階スタンド E",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L2-E",
+          "origin": [
+            0,
+            9.0,
+            0
+          ],
+          "facing": 270,
+          "rows": 15,
+          "seatsPerRow": 62,
+          "rowPitch": 0.55,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.55,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#22d3ee",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 32.0,
+            "arcStartDeg": 69,
+            "arcEndDeg": 111
+          }
+        }
+      ]
+    },
+    {
+      "id": "upper-ne",
+      "name": "2階スタンド NE",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L2-NE",
+          "origin": [
+            0,
+            9.0,
+            0
+          ],
+          "facing": 315,
+          "rows": 15,
+          "seatsPerRow": 62,
+          "rowPitch": 0.55,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.55,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#a3e635",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 32.0,
+            "arcStartDeg": 114,
+            "arcEndDeg": 156
+          }
+        }
+      ]
+    },
+    {
+      "id": "upper-n",
+      "name": "2階スタンド N",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L2-N",
+          "origin": [
+            0,
+            9.0,
+            0
+          ],
+          "facing": 0,
+          "rows": 15,
+          "seatsPerRow": 62,
+          "rowPitch": 0.55,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.55,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#facc15",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 32.0,
+            "arcStartDeg": 159,
+            "arcEndDeg": 201
+          }
+        }
+      ]
+    },
+    {
+      "id": "upper-nw",
+      "name": "2階スタンド NW",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L2-NW",
+          "origin": [
+            0,
+            9.0,
+            0
+          ],
+          "facing": 45,
+          "rows": 15,
+          "seatsPerRow": 62,
+          "rowPitch": 0.55,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.55,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#4ade80",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 32.0,
+            "arcStartDeg": 204,
+            "arcEndDeg": 246
+          }
+        }
+      ]
+    },
+    {
+      "id": "upper-w",
+      "name": "2階スタンド W",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L2-W",
+          "origin": [
+            0,
+            9.0,
+            0
+          ],
+          "facing": 90,
+          "rows": 15,
+          "seatsPerRow": 62,
+          "rowPitch": 0.55,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.55,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#818cf8",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 32.0,
+            "arcStartDeg": 249,
+            "arcEndDeg": 291
+          }
+        }
+      ]
+    },
+    {
+      "id": "upper-sw",
+      "name": "2階スタンド SW",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "L2-SW",
+          "origin": [
+            0,
+            9.0,
+            0
+          ],
+          "facing": 135,
+          "rows": 15,
+          "seatsPerRow": 62,
+          "rowPitch": 0.55,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.55,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#e879f9",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 0,
+            "radius": 32.0,
+            "arcStartDeg": 294,
+            "arcEndDeg": 336
+          }
+        }
+      ]
+    }
+  ],
+  "stagePatterns": [
+    {
+      "id": "north_end_runway",
+      "type": "end_with_runway",
+      "label": "北側エンドステージ＋センター花道",
+      "stage": {
+        "origin": [
+          0,
+          0,
+          -38
+        ],
+        "width": 22,
+        "depth": 10,
+        "height": 1.5
+      },
+      "runway": {
+        "path": [
+          [
+            0,
+            -33
+          ],
+          [
+            0,
+            -4
+          ]
+        ],
+        "width": 4,
+        "height": 1.5,
+        "centerStage": {
+          "at": [
+            0,
+            -4
+          ],
+          "width": 7,
+          "depth": 7
+        }
+      },
+      "micCenter": [
+        0,
+        1.5,
+        -36
+      ],
+      "performerPresets": [
+        {
+          "id": "center",
+          "label": "センター",
+          "pos": [
+            0,
+            1.5,
+            -36
+          ]
+        },
+        {
+          "id": "shimote",
+          "label": "下手端",
+          "pos": [
+            -9,
+            1.5,
+            -36
+          ]
+        },
+        {
+          "id": "kamite",
+          "label": "上手端",
+          "pos": [
+            9,
+            1.5,
+            -36
+          ]
+        },
+        {
+          "id": "runway_tip",
+          "label": "花道先端",
+          "pos": [
+            0,
+            1.5,
+            -4
+          ]
+        }
+      ],
+      "arenaLayoutId": "arena_north_runway",
+      "confidence": "estimated",
+      "notes": "武道館ライブは北ブロック側にステージ設置が定番。南スタンドが正面。北・北東・北西は未使用になることも。デフォルト。",
+      "obstructedBlockIds": [
+        "L1-N",
+        "L2-N",
+        "L1-NE",
+        "L2-NE",
+        "L1-NW",
+        "L2-NW"
+      ],
+      "sources": [
+        "『日本武道館 ライブ』参加者報告(北側ステージ/南が正面)。FR-08 最頻構成"
+      ]
+    },
+    {
+      "id": "north_end",
+      "type": "end",
+      "label": "北側エンドステージ(花道なし)",
+      "stage": {
+        "origin": [
+          0,
+          0,
+          -38
+        ],
+        "width": 22,
+        "depth": 10,
+        "height": 1.5
+      },
+      "micCenter": [
+        0,
+        1.5,
+        -36
+      ],
+      "performerPresets": [
+        {
+          "id": "center",
+          "label": "センター",
+          "pos": [
+            0,
+            1.5,
+            -36
+          ]
+        },
+        {
+          "id": "shimote",
+          "label": "下手端",
+          "pos": [
+            -9,
+            1.5,
+            -36
+          ]
+        },
+        {
+          "id": "kamite",
+          "label": "上手端",
+          "pos": [
+            9,
+            1.5,
+            -36
+          ]
+        }
+      ],
+      "arenaLayoutId": "arena_north_end",
+      "confidence": "estimated",
+      "notes": "花道を組まない北側エンド。",
+      "obstructedBlockIds": [
+        "L1-N",
+        "L2-N",
+        "L1-NE",
+        "L2-NE",
+        "L1-NW",
+        "L2-NW"
+      ],
+      "sources": [
+        "参加者報告からの推定"
+      ]
+    },
+    {
+      "id": "center",
+      "type": "center",
+      "label": "センターステージ(360°)",
+      "stage": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "width": 12,
+        "depth": 12,
+        "height": 1.5
+      },
+      "micCenter": [
+        0,
+        1.5,
+        0
+      ],
+      "performerPresets": [
+        {
+          "id": "center",
+          "label": "センター",
+          "pos": [
+            0,
+            1.5,
+            0
+          ]
+        },
+        {
+          "id": "north",
+          "label": "北エッジ",
+          "pos": [
+            0,
+            1.5,
+            -5
+          ]
+        },
+        {
+          "id": "south",
+          "label": "南エッジ",
+          "pos": [
+            0,
+            1.5,
+            5
+          ]
+        },
+        {
+          "id": "east",
+          "label": "東エッジ",
+          "pos": [
+            5,
+            1.5,
+            0
+          ]
+        },
+        {
+          "id": "west",
+          "label": "西エッジ",
+          "pos": [
+            -5,
+            1.5,
+            0
+          ]
+        }
+      ],
+      "arenaLayoutId": "arena_center",
+      "confidence": "estimated",
+      "notes": "会場中央にステージ。八角形の全方位から囲む武道館名物構成。",
+      "sources": [
+        "参加者報告からの推定"
+      ]
+    }
+  ],
+  "arenaLayouts": [
+    {
+      "id": "arena_north_runway",
+      "blocks": [
+        {
+          "id": "A-L",
+          "origin": [
+            -3.0,
+            0.0,
+            -28
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 30,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#f472b6"
+        },
+        {
+          "id": "A-R",
+          "origin": [
+            3.0,
+            0.0,
+            -28
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 30,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "B-L",
+          "origin": [
+            -3.0,
+            0.0,
+            -18
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 30,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#fb7185"
+        },
+        {
+          "id": "B-R",
+          "origin": [
+            3.0,
+            0.0,
+            -18
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 30,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#60a5fa"
+        },
+        {
+          "id": "C-L",
+          "origin": [
+            -3.0,
+            0.0,
+            -8
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 30,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#f9a8d4"
+        },
+        {
+          "id": "C-R",
+          "origin": [
+            3.0,
+            0.0,
+            -8
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 30,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#7dd3fc"
+        },
+        {
+          "id": "D-L",
+          "origin": [
+            -3.0,
+            0.0,
+            2
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 30,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#fda4af"
+        },
+        {
+          "id": "D-R",
+          "origin": [
+            3.0,
+            0.0,
+            2
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 30,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#93c5fd"
+        }
+      ],
+      "confidence": "estimated",
+      "sources": [
+        "北側エンドステージ＋センター花道。参加者報告(ライブ時は北側にステージ)＋アリーナはアルファベット＋数字のブロック割り。中央を花道で分割"
+      ]
+    },
+    {
+      "id": "arena_north_end",
+      "blocks": [
+        {
+          "id": "A",
+          "origin": [
+            0,
+            0.0,
+            -28
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 64,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f472b6"
+        },
+        {
+          "id": "B",
+          "origin": [
+            0,
+            0.0,
+            -18
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 64,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#fb7185"
+        },
+        {
+          "id": "C",
+          "origin": [
+            0,
+            0.0,
+            -8
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 64,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "D",
+          "origin": [
+            0,
+            0.0,
+            2
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 64,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#60a5fa"
+        }
+      ],
+      "confidence": "estimated",
+      "sources": [
+        "北側エンド(花道なし)。参加者報告からの推定"
+      ]
+    },
+    {
+      "id": "arena_center",
+      "blocks": [
+        {
+          "id": "CN",
+          "origin": [
+            0,
+            0.0,
+            -11
+          ],
+          "facing": 0,
+          "rows": 11,
+          "seatsPerRow": 60,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "CS",
+          "origin": [
+            0,
+            0.0,
+            11
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 60,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#ec4899"
+        },
+        {
+          "id": "CE",
+          "origin": [
+            11,
+            0.0,
+            0
+          ],
+          "facing": 270,
+          "rows": 11,
+          "seatsPerRow": 60,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#22d3ee"
+        },
+        {
+          "id": "CW",
+          "origin": [
+            -11,
+            0.0,
+            0
+          ],
+          "facing": 90,
+          "rows": 11,
+          "seatsPerRow": 60,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#a3e635"
+        }
+      ],
+      "confidence": "estimated",
+      "sources": [
+        "センターステージ(武道館名物の360°)。四方から囲む構成の参加者報告からの推定"
+      ]
+    }
+  ],
+  "defaultStagePatternId": "north_end_runway",
+  "dataMeta": {
+    "dimensionSources": [
+      {
+        "field": "floor",
+        "source": "建築資料:15,000人収容/視線最長40m/内径80mの正八角形",
+        "confidence": "official"
+      },
+      {
+        "field": "capacity",
+        "source": "公式:最大座席数14,501席。大道場床面積2,551.48㎡",
+        "confidence": "official"
+      },
+      {
+        "field": "roofHeight",
+        "source": "銅板葺き大屋根の八角形。棟高は推定28m",
+        "confidence": "estimated"
+      },
+      {
+        "field": "stands",
+        "source": "8方位(北〜北西)×2段(1階/2階)の湾曲リングで近似。列数・席数は公表キャパ±10%突合を満たすよう推定(参加者報告:列はA〜KでI欠番=10列前後/南が正面)",
+        "confidence": "estimated"
+      },
+      {
+        "field": "arenaLayouts",
+        "source": "1階アリーナの配置はステージパターン(北エンド/中央)＋参加者報告からの推定",
+        "confidence": "estimated"
+      }
+    ],
+    "lastReviewed": "2026-07-20",
+    "disclaimer": true
+  }
+}

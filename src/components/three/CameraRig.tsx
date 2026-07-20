@@ -11,6 +11,12 @@ const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2,
 interface CameraRigProps {
   viewMode: 'orbit' | 'seat';
   seatEye: Vec3 | null;
+  /**
+   * 座席視点への遷移直後（フライスルー含む）の既定視線方向（FR-03 v1.6）。
+   * メインステージ基準点(micCenter)を渡す。演者位置には追従しない。
+   * flyKey が変わったフライ開始時のみ基準クォータニオンに反映され、
+   * 以後はユーザーの首振り(yaw/pitch)で自由に見回す。
+   */
   lookTarget: Vec3;
   fov: number;
   onFovChange: (fov: number) => void;

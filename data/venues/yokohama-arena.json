@@ -1,0 +1,860 @@
+{
+  "id": "yokohama-arena",
+  "name": "横浜アリーナ",
+  "nameEn": "Yokohama Arena",
+  "location": "神奈川県横浜市港北区新横浜",
+  "capacity": 17000,
+  "environment": "indoor",
+  "floor": {
+    "shape": "oval",
+    "width": 78,
+    "depth": 114
+  },
+  "roofHeight": 24,
+  "landmarkNotes": [
+    "楕円フロア(公式:114m×78m・8,000㎡)",
+    "可動スタンド(ラムダシステム, 床下収納式シート)",
+    "大型ビジョン",
+    "PA卓",
+    "照明タワー"
+  ],
+  "landmarks": [
+    {
+      "id": "screen-main",
+      "kind": "screen",
+      "label": "大型ビジョン",
+      "pos": [
+        0,
+        9,
+        -56
+      ],
+      "size": [
+        24,
+        10,
+        1
+      ]
+    },
+    {
+      "id": "pa-desk",
+      "kind": "pa",
+      "label": "PA卓",
+      "pos": [
+        0,
+        1,
+        12
+      ],
+      "size": [
+        8,
+        2,
+        5
+      ]
+    },
+    {
+      "id": "light-tower-l",
+      "kind": "light_tower",
+      "label": "照明タワー(下手)",
+      "pos": [
+        -16,
+        9,
+        -44
+      ],
+      "size": [
+        2,
+        18,
+        2
+      ]
+    },
+    {
+      "id": "light-tower-r",
+      "kind": "light_tower",
+      "label": "照明タワー(上手)",
+      "pos": [
+        16,
+        9,
+        -44
+      ],
+      "size": [
+        2,
+        18,
+        2
+      ]
+    }
+  ],
+  "stands": [
+    {
+      "id": "stand-east",
+      "name": "スタンド東",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "STD-E",
+          "origin": [
+            32,
+            9.0,
+            0
+          ],
+          "facing": 270,
+          "rows": 10,
+          "seatsPerRow": 120,
+          "rowPitch": 0.9,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.45,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#22d3ee"
+        }
+      ]
+    },
+    {
+      "id": "stand-west",
+      "name": "スタンド西",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "STD-W",
+          "origin": [
+            -32,
+            9.0,
+            0
+          ],
+          "facing": 90,
+          "rows": 10,
+          "seatsPerRow": 120,
+          "rowPitch": 0.9,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.45,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#a3e635"
+        }
+      ]
+    },
+    {
+      "id": "stand-south",
+      "name": "スタンド南(正面)",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "STD-S",
+          "origin": [
+            0,
+            9.0,
+            0
+          ],
+          "facing": 180,
+          "rows": 10,
+          "seatsPerRow": 110,
+          "rowPitch": 0.9,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.45,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#ff4d8d",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 14,
+            "radius": 34,
+            "arcStartDeg": 298,
+            "arcEndDeg": 62
+          }
+        }
+      ]
+    },
+    {
+      "id": "stand-north",
+      "name": "スタンド北(ステージ裏)",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "STD-N",
+          "origin": [
+            0,
+            9.0,
+            0
+          ],
+          "facing": 0,
+          "rows": 10,
+          "seatsPerRow": 100,
+          "rowPitch": 0.9,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.45,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#facc15",
+          "curve": {
+            "centerX": 0,
+            "centerZ": -14,
+            "radius": 34,
+            "arcStartDeg": 118,
+            "arcEndDeg": 242
+          }
+        }
+      ]
+    },
+    {
+      "id": "arena2f-east",
+      "name": "アリーナ席(2F)東側",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "A2F-E",
+          "origin": [
+            15,
+            1.2,
+            0
+          ],
+          "facing": 270,
+          "rows": 22,
+          "seatsPerRow": 100,
+          "rowPitch": 0.9,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.35,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#60a5fa"
+        }
+      ]
+    },
+    {
+      "id": "arena2f-west",
+      "name": "アリーナ席(2F)西側",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "A2F-W",
+          "origin": [
+            -15,
+            1.2,
+            0
+          ],
+          "facing": 90,
+          "rows": 22,
+          "seatsPerRow": 100,
+          "rowPitch": 0.9,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.35,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#c084fc"
+        }
+      ]
+    },
+    {
+      "id": "arena2f-south",
+      "name": "アリーナ席(2F)南側",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "A2F-S",
+          "origin": [
+            0,
+            1.2,
+            0
+          ],
+          "facing": 180,
+          "rows": 10,
+          "seatsPerRow": 80,
+          "rowPitch": 0.9,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.35,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 8,
+            "radius": 22,
+            "arcStartDeg": 300,
+            "arcEndDeg": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "suite-box",
+      "name": "スイート・ボックス(3F)",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "SUITE",
+          "origin": [
+            0,
+            12.0,
+            0
+          ],
+          "facing": 180,
+          "rows": 5,
+          "seatsPerRow": 90,
+          "rowPitch": 0.9,
+          "seatPitch": 0.5,
+          "riserPerRow": 0.4,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#fbbf24",
+          "curve": {
+            "centerX": 0,
+            "centerZ": 12,
+            "radius": 40,
+            "arcStartDeg": 320,
+            "arcEndDeg": 40
+          }
+        }
+      ]
+    }
+  ],
+  "stagePatterns": [
+    {
+      "id": "a_end_runway",
+      "type": "end_with_runway",
+      "label": "Aパターン(縦長エンド)＋センター花道",
+      "stage": {
+        "origin": [
+          0,
+          0,
+          -50
+        ],
+        "width": 26,
+        "depth": 12,
+        "height": 1.6
+      },
+      "runway": {
+        "path": [
+          [
+            0,
+            -44
+          ],
+          [
+            0,
+            -6
+          ]
+        ],
+        "width": 4,
+        "height": 1.6,
+        "centerStage": {
+          "at": [
+            0,
+            -6
+          ],
+          "width": 8,
+          "depth": 8
+        }
+      },
+      "micCenter": [
+        0,
+        1.6,
+        -48
+      ],
+      "performerPresets": [
+        {
+          "id": "center",
+          "label": "センター",
+          "pos": [
+            0,
+            1.6,
+            -48
+          ]
+        },
+        {
+          "id": "shimote",
+          "label": "下手端",
+          "pos": [
+            -11,
+            1.6,
+            -48
+          ]
+        },
+        {
+          "id": "kamite",
+          "label": "上手端",
+          "pos": [
+            11,
+            1.6,
+            -48
+          ]
+        },
+        {
+          "id": "runway_tip",
+          "label": "花道先端",
+          "pos": [
+            0,
+            1.6,
+            -6
+          ]
+        }
+      ],
+      "arenaLayoutId": "arena_a_runway",
+      "confidence": "estimated",
+      "notes": "横浜アリーナ全公演の大半がAパターン(縦長エンド)。アイドル公演では花道付きが頻出。デフォルト。",
+      "obstructedBlockIds": [
+        "STD-N"
+      ],
+      "sources": [
+        "『横浜アリーナ ライブ』検索の最頻構成(FR-08)。公式座席案内Aステージ＋参加者ブログ(2023-2025)"
+      ]
+    },
+    {
+      "id": "a_end",
+      "type": "end",
+      "label": "Aパターン(縦長エンド・花道なし)",
+      "stage": {
+        "origin": [
+          0,
+          0,
+          -50
+        ],
+        "width": 26,
+        "depth": 12,
+        "height": 1.6
+      },
+      "micCenter": [
+        0,
+        1.6,
+        -48
+      ],
+      "performerPresets": [
+        {
+          "id": "center",
+          "label": "センター",
+          "pos": [
+            0,
+            1.6,
+            -48
+          ]
+        },
+        {
+          "id": "shimote",
+          "label": "下手端",
+          "pos": [
+            -11,
+            1.6,
+            -48
+          ]
+        },
+        {
+          "id": "kamite",
+          "label": "上手端",
+          "pos": [
+            11,
+            1.6,
+            -48
+          ]
+        }
+      ],
+      "arenaLayoutId": "arena_a_end",
+      "confidence": "estimated",
+      "notes": "花道を組まないシンプルなAパターン。",
+      "obstructedBlockIds": [
+        "STD-N"
+      ],
+      "sources": [
+        "公式座席案内Aステージ＋参加者報告"
+      ]
+    },
+    {
+      "id": "center",
+      "type": "center",
+      "label": "中央(センターステージ)パターン",
+      "stage": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "width": 14,
+        "depth": 14,
+        "height": 1.6
+      },
+      "micCenter": [
+        0,
+        1.6,
+        0
+      ],
+      "performerPresets": [
+        {
+          "id": "center",
+          "label": "センター",
+          "pos": [
+            0,
+            1.6,
+            0
+          ]
+        },
+        {
+          "id": "north",
+          "label": "北エッジ",
+          "pos": [
+            0,
+            1.6,
+            -6
+          ]
+        },
+        {
+          "id": "south",
+          "label": "南エッジ",
+          "pos": [
+            0,
+            1.6,
+            6
+          ]
+        },
+        {
+          "id": "east",
+          "label": "東エッジ",
+          "pos": [
+            6,
+            1.6,
+            0
+          ]
+        },
+        {
+          "id": "west",
+          "label": "西エッジ",
+          "pos": [
+            -6,
+            1.6,
+            0
+          ]
+        }
+      ],
+      "arenaLayoutId": "arena_center",
+      "confidence": "estimated",
+      "notes": "会場中央にステージ。四方から囲みキャパ最大(公式最大17,000)。",
+      "sources": [
+        "公式「中央パターン」＋参加者報告"
+      ]
+    }
+  ],
+  "arenaLayouts": [
+    {
+      "id": "arena_a_runway",
+      "blocks": [
+        {
+          "id": "A-L",
+          "origin": [
+            -3.5,
+            0.0,
+            -40
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 42,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#f472b6"
+        },
+        {
+          "id": "A-R",
+          "origin": [
+            3.5,
+            0.0,
+            -40
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 42,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "B-L",
+          "origin": [
+            -3.5,
+            0.0,
+            -29
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 42,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#fb7185"
+        },
+        {
+          "id": "B-R",
+          "origin": [
+            3.5,
+            0.0,
+            -29
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 42,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#60a5fa"
+        },
+        {
+          "id": "C-L",
+          "origin": [
+            -3.5,
+            0.0,
+            -18
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 42,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#f9a8d4"
+        },
+        {
+          "id": "C-R",
+          "origin": [
+            3.5,
+            0.0,
+            -18
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 42,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#7dd3fc"
+        },
+        {
+          "id": "D-L",
+          "origin": [
+            -3.5,
+            0.0,
+            -7
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 42,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#fda4af"
+        },
+        {
+          "id": "D-R",
+          "origin": [
+            3.5,
+            0.0,
+            -7
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 42,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#93c5fd"
+        }
+      ],
+      "confidence": "estimated",
+      "sources": [
+        "Aパターン(縦長エンド)＋センター花道。公式座席案内の配置と参加者報告(花道有無で席価値が変わる)からの推定。中央を花道で分割しL/R各4バンド(A〜D)"
+      ]
+    },
+    {
+      "id": "arena_a_end",
+      "blocks": [
+        {
+          "id": "A",
+          "origin": [
+            0,
+            0.0,
+            -40
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 86,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f472b6"
+        },
+        {
+          "id": "B",
+          "origin": [
+            0,
+            0.0,
+            -29
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 86,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#fb7185"
+        },
+        {
+          "id": "C",
+          "origin": [
+            0,
+            0.0,
+            -18
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 86,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "D",
+          "origin": [
+            0,
+            0.0,
+            -7
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 86,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#60a5fa"
+        }
+      ],
+      "confidence": "estimated",
+      "sources": [
+        "Aパターン(花道なし)。床全幅を4バンドで近似。参加者報告からの推定"
+      ]
+    },
+    {
+      "id": "arena_center",
+      "blocks": [
+        {
+          "id": "CN",
+          "origin": [
+            0,
+            0.0,
+            -10
+          ],
+          "facing": 0,
+          "rows": 16,
+          "seatsPerRow": 82,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "CS",
+          "origin": [
+            0,
+            0.0,
+            10
+          ],
+          "facing": 180,
+          "rows": 16,
+          "seatsPerRow": 82,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#ec4899"
+        },
+        {
+          "id": "CE",
+          "origin": [
+            10,
+            0.0,
+            0
+          ],
+          "facing": 270,
+          "rows": 16,
+          "seatsPerRow": 82,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#22d3ee"
+        },
+        {
+          "id": "CW",
+          "origin": [
+            -10,
+            0.0,
+            0
+          ],
+          "facing": 90,
+          "rows": 16,
+          "seatsPerRow": 82,
+          "rowPitch": 0.85,
+          "seatPitch": 0.5,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#a3e635"
+        }
+      ],
+      "confidence": "estimated",
+      "sources": [
+        "中央(センターステージ)パターン。公式「中央パターン」+参加者報告(四方から囲む/キャパ最大)からの推定"
+      ]
+    }
+  ],
+  "defaultStagePatternId": "a_end_runway",
+  "dataMeta": {
+    "dimensionSources": [
+      {
+        "field": "floor",
+        "source": "会場公式:メインアリーナ楕円形114m×78m・8,000㎡",
+        "confidence": "official"
+      },
+      {
+        "field": "capacity",
+        "source": "会場公式:最大収容17,000人(中央パターン時)",
+        "confidence": "official"
+      },
+      {
+        "field": "roofHeight",
+        "source": "アリーナ天井高≒22m/建物最高29.8m(公表寸法)より24mを採用",
+        "confidence": "measured"
+      },
+      {
+        "field": "stands",
+        "source": "アリーナ席(2F)/スタンド席(3-4F,東西南北)/スイートボックスの構成を公式座席案内・参加者報告から読取り。楕円に収まるようスタジアム形(直線ロングサイド+湾曲エンドキャップ)で近似。各列席数は±10%突合を満たすよう推定",
+        "confidence": "estimated"
+      },
+      {
+        "field": "arenaLayouts",
+        "source": "床センター席の配置は公式ステージパターン(A/中央)＋参加者報告からの推定",
+        "confidence": "estimated"
+      }
+    ],
+    "lastReviewed": "2026-07-20",
+    "disclaimer": true
+  }
+}
