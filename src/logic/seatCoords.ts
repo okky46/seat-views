@@ -1,5 +1,5 @@
 import type { Block } from '@/data/schema/venue';
-import { add, degToRad, type Vec3 } from './vec';
+import { add, arcSweepDeg, degToRad, type Vec3 } from './vec';
 
 /**
  * 座席座標のパラメトリック算出（要件定義書 §4.3）。
@@ -93,21 +93,12 @@ function straightSeatPosition(block: Block, ref: SeatRef): Vec3 {
 }
 
 /**
- * 円弧の実効スパン（度）。0°跨ぎの短い弧を正しく扱うため、arcEnd-arcStart を
- * (-180, 180] に正規化する（意図的な反転弧も 180°未満なら符号として保持）。
- * ※1つの湾曲ブロックは 180°未満のスパンを想定。それ以上は複数ブロックに分割する。
- */
-export function normalizedArcSpanDeg(arcStartDeg: number, arcEndDeg: number): number {
-  const raw = arcEndDeg - arcStartDeg;
-  return ((((raw + 180) % 360) + 360) % 360) - 180;
-}
-
-/**
  * 湾曲ブロックの座席座標。
  * 席は宣言された円弧 [arcStartDeg, arcEndDeg] 全体に等分配置する（arc端点を尊重）。
- * 物理スロット index を 0..N-1 とし、fraction = index/(N-1) で arcStart→arcEnd を補間。
- * 端点が 0°(360°) を跨ぐ場合も normalizedArcSpanDeg で短い弧側へ補間する。
+ * 物理スロット index を 0..N-1 とし、fraction = index/(N-1) で arcStart→(+方向)→arcEnd を補間。
+ * スイープは arcSweepDeg（[0,360) の +方向）で解釈し、0°(360°)跨ぎも自然に扱う。
  * どの端に1番席が来るかは seatNumbering（physicalIndex）で決まる。
+ * 有効スパン（0<sweep<180）はスキーマ(CurveSchema)で検証済み。
  * radius は curve.radius を1列目とし、後方の列ほど rowPitch ぶん外側へ。
  *
  * ※湾曲ブロックでは x/z は curve(centerX/Z, radius, 弧) から決まり、origin[0]/origin[2] は
@@ -121,7 +112,7 @@ function curvedSeatPosition(block: Block, ref: SeatRef): Vec3 {
   const N = block.seatsPerRow;
   const idx = seatPhysicalIndex(ref.seat, N, block.seatNumbering);
   const fraction = N > 1 ? idx / (N - 1) : 0.5;
-  const angleDeg = c.arcStartDeg + fraction * normalizedArcSpanDeg(c.arcStartDeg, c.arcEndDeg);
+  const angleDeg = c.arcStartDeg + fraction * arcSweepDeg(c.arcStartDeg, c.arcEndDeg);
   const angleRad = degToRad(angleDeg);
 
   const x = c.centerX + radius * Math.sin(angleRad);

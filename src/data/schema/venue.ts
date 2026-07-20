@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { arcSweepDeg, MAX_CURVE_SPAN_DEG } from '@/logic/vec';
 
 /**
  * 会場データスキーマ（要件定義書 §4.2）。
@@ -15,14 +16,25 @@ const Vec2 = z.tuple([z.number(), z.number()]);
 export const Confidence = z.enum(['official', 'measured', 'estimated']);
 export type Confidence = z.infer<typeof Confidence>;
 
-/** 湾曲スタンドの円弧定義 */
-export const CurveSchema = z.object({
-  centerX: z.number(),
-  centerZ: z.number(),
-  radius: z.number().positive(),
-  arcStartDeg: z.number(),
-  arcEndDeg: z.number(),
-});
+/**
+ * 湾曲スタンドの円弧定義。
+ * arcStart→arcEnd は +方向(CCW)のスイープとして解釈する。
+ * 1ブロックのスパンは 0°超〜180°未満に限る（degenerate な 0/360 や長すぎる弧は分割する）。
+ */
+export const CurveSchema = z
+  .object({
+    centerX: z.number(),
+    centerZ: z.number(),
+    radius: z.number().positive(),
+    arcStartDeg: z.number(),
+    arcEndDeg: z.number(),
+  })
+  .refine((c) => {
+    const sweep = arcSweepDeg(c.arcStartDeg, c.arcEndDeg);
+    return sweep > 0 && sweep < MAX_CURVE_SPAN_DEG;
+  }, {
+    message: `湾曲ブロックのスパン(arcStart→arcEnd, +方向)は 0°超〜${MAX_CURVE_SPAN_DEG}°未満にしてください。それ以上/0・360°は複数ブロックに分割してください`,
+  });
 export type Curve = z.infer<typeof CurveSchema>;
 
 /** 座席ブロック（直線 or 湾曲） */

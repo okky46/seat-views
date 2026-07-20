@@ -178,11 +178,16 @@ export default function ViewerApp({
   }, []);
 
   // ── URL 同期（FR-10）+ localStorage 保存 ──
-  // 初回マウント（クエリ無し＋保存済みあり）では localStorage を書かない。
-  // ユーザーが操作/復元して状態が変わるまで、既存の保存状態を上書きしない（Codex #C）。
-  const persistedOnce = useRef(false);
+  // 初回マウント（クエリ無し＋保存済みあり）では URL書換も localStorage 保存も行わない。
+  // replaceState で既定クエリを付けてしまうと、リロード時に openedWithoutQuery でなくなり
+  // 保存状態が上書きされるため、ユーザーが操作/復元するまで一切触らない（Codex #C, #Y）。
+  const syncedOnce = useRef(false);
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (!syncedOnce.current) {
+      syncedOnce.current = true;
+      if (openedWithoutQuery && savedSnapshot) return; // URLも保存もそのまま維持
+    }
     const state: ViewState = {
       stage: patternId,
       area,
@@ -198,12 +203,6 @@ export default function ViewerApp({
     const qs = encodeState(state).toString();
     const url = `${window.location.pathname}${qs ? `?${qs}` : ''}`;
     window.history.replaceState(null, '', url);
-
-    if (!persistedOnce.current) {
-      persistedOnce.current = true;
-      // クエリ無しで開き、かつ復元候補が残っているなら初回は保存をスキップ
-      if (openedWithoutQuery && savedSnapshot) return;
-    }
     try {
       localStorage.setItem(`seatview:last:${venue.id}`, qs);
     } catch {
