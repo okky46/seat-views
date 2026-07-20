@@ -87,7 +87,7 @@
       "kind": "retractable",
       "blocks": [
         {
-          "id": "CE-A", "origin": [26, 0.8, -8], "facing": 270,
+          "id": "CE-A", "origin": [26, 0.8, -12.75], "facing": 270,
           "rows": 8, "seatsPerRow": 20, "rowPitch": 0.85, "seatPitch": 0.5,
           "riserPerRow": 0.3, "rowLabels": "numeric", "seatNumbering": "ltr",
           "color": "#38bdf8"
@@ -100,7 +100,7 @@
       "kind": "retractable",
       "blocks": [
         {
-          "id": "CW-A", "origin": [-26, 0.8, -8], "facing": 90,
+          "id": "CW-A", "origin": [-26, 0.8, -3.25], "facing": 90,
           "rows": 8, "seatsPerRow": 20, "rowPitch": 0.85, "seatPitch": 0.5,
           "riserPerRow": 0.3, "rowLabels": "numeric", "seatNumbering": "ltr",
           "color": "#4ade80"
@@ -171,16 +171,16 @@
     {
       "id": "arena_end",
       "blocks": [
-        { "id": "A1", "origin": [-24, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#f472b6" },
-        { "id": "B1", "origin": [-12, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#fb7185" },
+        { "id": "A1", "origin": [-19.25, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#f472b6" },
+        { "id": "B1", "origin": [-7.25, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#fb7185" },
         { "id": "C1", "origin": [0, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "center-out", "color": "#f59e0b" },
-        { "id": "D1", "origin": [12, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#34d399" },
-        { "id": "E1", "origin": [24, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#22d3ee" },
-        { "id": "A2", "origin": [-24, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#e879f9" },
-        { "id": "B2", "origin": [-12, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#c084fc" },
+        { "id": "D1", "origin": [16.75, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#34d399" },
+        { "id": "E1", "origin": [28.75, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#22d3ee" },
+        { "id": "A2", "origin": [-19.25, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#e879f9" },
+        { "id": "B2", "origin": [-7.25, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#c084fc" },
         { "id": "C2", "origin": [0, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "center-out", "color": "#818cf8" },
-        { "id": "D2", "origin": [12, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#60a5fa" },
-        { "id": "E2", "origin": [24, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#38bdf8" }
+        { "id": "D2", "origin": [16.75, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#60a5fa" },
+        { "id": "E2", "origin": [28.75, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#38bdf8" }
       ],
       "confidence": "estimated",
       "sources": ["過去公演の座席表報告からの推定（ダミー）"]
@@ -188,14 +188,14 @@
     {
       "id": "arena_end_runway",
       "blocks": [
-        { "id": "A1", "origin": [-24, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 18, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#f472b6" },
-        { "id": "B1", "origin": [-11, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 16, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#fb7185" },
-        { "id": "D1", "origin": [11, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 16, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#34d399" },
-        { "id": "E1", "origin": [24, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 18, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#22d3ee" },
-        { "id": "A2", "origin": [-24, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 18, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#e879f9" },
-        { "id": "B2", "origin": [-11, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 16, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#c084fc" },
-        { "id": "D2", "origin": [11, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 16, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#60a5fa" },
-        { "id": "E2", "origin": [24, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 18, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#38bdf8" }
+        { "id": "A1", "origin": [-19.75, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 18, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#f472b6" },
+        { "id": "B1", "origin": [-7.25, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 16, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#fb7185" },
+        { "id": "D1", "origin": [14.75, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 16, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#34d399" },
+        { "id": "E1", "origin": [28.25, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 18, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#22d3ee" },
+        { "id": "A2", "origin": [-19.75, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 18, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#e879f9" },
+        { "id": "B2", "origin": [-7.25, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 16, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#c084fc" },
+        { "id": "D2", "origin": [14.75, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 16, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#60a5fa" },
+        { "id": "E2", "origin": [28.25, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 18, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#38bdf8" }
       ],
       "confidence": "estimated",
       "sources": ["花道を挟む左右2ブロック構成の推定（ダミー）"]

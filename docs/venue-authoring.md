@@ -38,7 +38,12 @@ JSONだけから3Dジオメトリと座席座標を生成するため、**コー
   - `forward = (sin(facing), 0, cos(facing))`。例: `facing=180` は -z を向く。
 - **行(row)** は舞台と逆方向（forwardの反対）へ伸び、`riserPerRow` で段差を上がる。
 - **席(seat)** は forward を上から見て右方向へ伸びる。
-- `origin` = **1列目1番席**の座席座標（`center-out` の場合はブロック横方向の中心線を基準）。
+- `origin` = **1列目1番席**の座席座標（§4.3 の式どおり、全付番方式で共通）。
+  - 直線: `座席位置 = origin + rowDir×(row-1)×rowPitch + rightDir×rel(seat)×seatPitch`。`rel(1)=0` なので **seat=1 は origin に一致**する。
+  - `seatNumbering` は「1番席からの相対位置」を吸収する:
+    - `ltr` … 1番が origin 側の端、番号昇順に右へ。
+    - `rtl` … 1番が反対端、番号が増えると origin 側へ。
+    - `center-out` … 1番が中央付近（ほぼブロック中心）、奇数/偶数で両翼へ。
 
 ---
 
@@ -52,6 +57,7 @@ JSONだけから3Dジオメトリと座席座標を生成するため、**コー
 - 直線ブロック: `origin, facing, rows, seatsPerRow, rowPitch, seatPitch, riserPerRow`。
 - 湾曲ブロック: `curve: { centerX, centerZ, radius, arcStartDeg, arcEndDeg }` を指定。
   `radius` は1列目の半径、後方の列ほど半径が増える。
+  **席は宣言した円弧 `[arcStartDeg, arcEndDeg]` 全体に等分配置される**（座席図から読み取った弧の端点を正としてそのまま反映する）。どちらの端に1番席が来るかは `seatNumbering` で決まる。湾曲では `seatPitch` は座席メッシュ用の補助値。
 - `seatNumbering`: `ltr | rtl | center-out`。**日本の会場は中央振り分け（center-out）**を要確認。
 - `color`: 俯瞰の色分け（未指定ならエンジンが自動割当）。
 

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
-  seatLateralSlot,
+  seatPhysicalIndex,
+  seatRelIndex,
   seatPosition,
   allSeatPositions,
   blockSeatCount,
@@ -24,90 +25,110 @@ function baseBlock(overrides: Partial<Block> = {}): Block {
   };
 }
 
-describe('seatLateralSlot', () => {
-  it('ltr: 1番が最左、中心対称', () => {
-    // seatsPerRow=5, center=2 → slots: -2,-1,0,1,2
-    expect(seatLateralSlot(1, 5, 'ltr')).toBe(-2);
-    expect(seatLateralSlot(3, 5, 'ltr')).toBe(0);
-    expect(seatLateralSlot(5, 5, 'ltr')).toBe(2);
+describe('seatPhysicalIndex / seatRelIndex（origin=1番席・§4.3）', () => {
+  it('ltr: 1番=物理0(origin側)、昇順', () => {
+    expect(seatPhysicalIndex(1, 5, 'ltr')).toBe(0);
+    expect(seatPhysicalIndex(5, 5, 'ltr')).toBe(4);
+    expect(seatRelIndex(1, 5, 'ltr')).toBe(0); // 1番=origin
+    expect(seatRelIndex(5, 5, 'ltr')).toBe(4);
   });
 
-  it('rtl: ltr の左右反転', () => {
-    expect(seatLateralSlot(1, 5, 'rtl')).toBe(2);
-    expect(seatLateralSlot(5, 5, 'rtl')).toBe(-2);
+  it('rtl: 1番=反対端、番号増でorigin側へ', () => {
+    expect(seatPhysicalIndex(1, 5, 'rtl')).toBe(4);
+    expect(seatPhysicalIndex(5, 5, 'rtl')).toBe(0);
+    expect(seatRelIndex(1, 5, 'rtl')).toBe(0); // 1番=origin
+    expect(seatRelIndex(5, 5, 'rtl')).toBe(-4);
   });
 
-  it('center-out: 奇数=右(+)、偶数=左(-)、中央振り分け', () => {
-    // 1→+0.5, 2→-0.5, 3→+1.5, 4→-1.5
-    expect(seatLateralSlot(1, 10, 'center-out')).toBe(0.5);
-    expect(seatLateralSlot(2, 10, 'center-out')).toBe(-0.5);
-    expect(seatLateralSlot(3, 10, 'center-out')).toBe(1.5);
-    expect(seatLateralSlot(4, 10, 'center-out')).toBe(-1.5);
+  it('center-out: 1番=中央、奇数/偶数で両翼へ', () => {
+    // N=10, 中央スロット=5
+    expect(seatPhysicalIndex(1, 10, 'center-out')).toBe(5);
+    expect(seatPhysicalIndex(2, 10, 'center-out')).toBe(4);
+    expect(seatPhysicalIndex(3, 10, 'center-out')).toBe(6);
+    expect(seatPhysicalIndex(4, 10, 'center-out')).toBe(3);
+    // origin基準の相対
+    expect(seatRelIndex(1, 10, 'center-out')).toBe(0);
+    expect(seatRelIndex(2, 10, 'center-out')).toBe(-1);
+    expect(seatRelIndex(3, 10, 'center-out')).toBe(1);
   });
 
-  it('center-out は中心対称で重複しない', () => {
-    const n = 8;
-    const slots = Array.from({ length: n }, (_, i) => seatLateralSlot(i + 1, n, 'center-out'));
-    const unique = new Set(slots);
-    expect(unique.size).toBe(n);
-    // 合計はゼロ（左右対称）
-    const sum = slots.reduce((a, b) => a + b, 0);
-    expect(sum).toBeCloseTo(0, 6);
+  it('物理スロットは 0..N-1 を過不足なく覆う（全付番方式）', () => {
+    for (const numbering of ['ltr', 'rtl', 'center-out'] as const) {
+      for (const N of [1, 2, 7, 8]) {
+        const slots = Array.from({ length: N }, (_, i) => seatPhysicalIndex(i + 1, N, numbering));
+        expect([...slots].sort((a, b) => a - b)).toEqual(
+          Array.from({ length: N }, (_, i) => i),
+        );
+      }
+    }
   });
 });
 
-describe('seatPosition (直線)', () => {
-  it('facing=0: 行は -z 方向へ、段差で y 上昇', () => {
-    const b = baseBlock({ facing: 0, seatNumbering: 'ltr' });
-    const row1seat = Math.ceil(b.seatsPerRow / 2); // 中央付近
-    const p1 = seatPosition(b, { row: 1, seat: row1seat });
-    const p2 = seatPosition(b, { row: 2, seat: row1seat });
-    // rowDir = -forward = (0,0,-1) → z が減る
-    expect(p2[2]).toBeLessThan(p1[2]);
-    expect(p2[2] - p1[2]).toBeCloseTo(-0.85, 6);
-    // 段差
-    expect(p2[1] - p1[1]).toBeCloseTo(0.35, 6);
+describe('seatPosition (直線・origin=1番席)', () => {
+  it('1列目1番席は origin に一致（§4.3）', () => {
+    for (const numbering of ['ltr', 'rtl', 'center-out'] as const) {
+      const b = baseBlock({ facing: 0, seatsPerRow: 40, seatNumbering: numbering, riserPerRow: 0 });
+      const p = seatPosition(b, { row: 1, seat: 1 });
+      expect(p[0]).toBeCloseTo(b.origin[0], 6);
+      expect(p[1]).toBeCloseTo(b.origin[1], 6);
+      expect(p[2]).toBeCloseTo(b.origin[2], 6);
+    }
   });
 
-  it('facing=0: 席は +x 方向（右）へ', () => {
+  it('ltr facing0: 席は +x 方向、端から端まで (N-1)*pitch', () => {
     const b = baseBlock({ facing: 0, seatsPerRow: 5, seatNumbering: 'ltr' });
     const s1 = seatPosition(b, { row: 1, seat: 1 });
     const s5 = seatPosition(b, { row: 1, seat: 5 });
     expect(s5[0]).toBeGreaterThan(s1[0]);
-    // 5席・ピッチ0.5 → 端から端まで 2.0m
     expect(s5[0] - s1[0]).toBeCloseTo(2.0, 6);
   });
 
-  it('facing=180: rightDir が -x（客席から舞台を見て左が -x）', () => {
+  it('rtl facing0: 席は -x 方向（ltrの逆）', () => {
+    const b = baseBlock({ facing: 0, seatsPerRow: 5, seatNumbering: 'rtl' });
+    const s1 = seatPosition(b, { row: 1, seat: 1 });
+    const s2 = seatPosition(b, { row: 1, seat: 2 });
+    expect(s2[0]).toBeLessThan(s1[0]);
+  });
+
+  it('facing0: 行は -z 方向へ、段差で y 上昇', () => {
+    const b = baseBlock({ facing: 0, seatNumbering: 'ltr' });
+    const p1 = seatPosition(b, { row: 1, seat: 1 });
+    const p2 = seatPosition(b, { row: 2, seat: 1 });
+    expect(p2[2] - p1[2]).toBeCloseTo(-0.85, 6);
+    expect(p2[1] - p1[1]).toBeCloseTo(0.35, 6);
+  });
+
+  it('facing180: rightDir が -x', () => {
     const b = baseBlock({ facing: 180, seatsPerRow: 5, seatNumbering: 'ltr' });
     const s1 = seatPosition(b, { row: 1, seat: 1 });
     const s5 = seatPosition(b, { row: 1, seat: 5 });
-    // rightDir=(-1,0,0) なので seat 増加で x 減少
     expect(s5[0]).toBeLessThan(s1[0]);
-  });
-
-  it('origin は 1列目1番席（ただし付番規則で横位置は決まる）', () => {
-    const b = baseBlock({ facing: 0, seatsPerRow: 5, seatNumbering: 'ltr', riserPerRow: 0 });
-    // 中央席(seat=3, slot=0) が origin と同じ XZ
-    const mid = seatPosition(b, { row: 1, seat: 3 });
-    expect(mid[0]).toBeCloseTo(b.origin[0], 6);
-    expect(mid[2]).toBeCloseTo(b.origin[2], 6);
   });
 });
 
-describe('seatPosition (湾曲)', () => {
+describe('seatPosition (湾曲・arc端点を尊重)', () => {
+  const curved = baseBlock({
+    facing: 0,
+    curve: { centerX: 0, centerZ: 0, radius: 30, arcStartDeg: 60, arcEndDeg: 120 },
+    rows: 5,
+    seatsPerRow: 10,
+    seatNumbering: 'ltr',
+  });
+
+  it('ltr: 1番は arcStart(60°)、最終番は arcEnd(120°)に配置', () => {
+    const s1 = seatPosition(curved, { row: 1, seat: 1 });
+    const sN = seatPosition(curved, { row: 1, seat: 10 });
+    // 60°: x=R sin60(+), z=R cos60(+)。120°: x=R sin120(+), z=R cos120(-)
+    const a1 = (Math.atan2(s1[0], s1[2]) * 180) / Math.PI;
+    const aN = (Math.atan2(sN[0], sN[2]) * 180) / Math.PI;
+    expect(a1).toBeCloseTo(60, 4);
+    expect(aN).toBeCloseTo(120, 4);
+  });
+
   it('後方の列ほど中心から遠い', () => {
-    const b = baseBlock({
-      facing: 0,
-      curve: { centerX: 0, centerZ: 0, radius: 30, arcStartDeg: -20, arcEndDeg: 20 },
-      rows: 5,
-      seatsPerRow: 10,
-    });
-    const near = seatPosition(b, { row: 1, seat: 5 });
-    const far = seatPosition(b, { row: 5, seat: 5 });
-    const rNear = Math.hypot(near[0], near[2]);
-    const rFar = Math.hypot(far[0], far[2]);
-    expect(rFar).toBeGreaterThan(rNear);
+    const near = seatPosition(curved, { row: 1, seat: 5 });
+    const far = seatPosition(curved, { row: 5, seat: 5 });
+    expect(Math.hypot(far[0], far[2])).toBeGreaterThan(Math.hypot(near[0], near[2]));
   });
 });
 

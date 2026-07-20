@@ -16,7 +16,10 @@ import { add, degToRad, type Vec3 } from './vec';
  * ・席(seat)は forward を上から見て「右回り90度」= 右方向へ伸びる。
  *     rightDir = (cos(facing), 0, -sin(facing))
  *   ※ facing=180 のとき rightDir=(-1,0,0)。「客席から舞台を見て左が -x」になる。
- * ・origin は 1列目・1番席の座席座標。
+ * ・origin は §4.3 の式のとおり「1列目・1番席」の座席座標。
+ *     直線: 座席位置 = origin + rowDir×(row-1)×rowPitch + rightDir×rel(seat)×seatPitch
+ *            （rel(1)=0 なので seat=1 は origin に一致）
+ *   付番規則 seatNumbering は「1番席から見た相対位置」を吸収する（下記 seatRelIndex）。
  * ────────────────────────────────────────────────────────────────
  */
 
@@ -25,35 +28,48 @@ export interface SeatRef {
   seat: number; // 1-based
 }
 
-/** 1-based の seat 番号 → 中心を 0 とした横方向スロット位置(席ピッチ単位) を返す。 */
-export function seatLateralSlot(
+/**
+ * 物理スロット index（0..N-1）を返す。origin から rightDir 方向に並ぶ物理的な席位置。
+ * 付番規則ごとに「席番号 → 物理スロット」を対応づける。
+ * ・ltr        : 1番=物理0（origin側の端）→ 昇順に右へ
+ * ・rtl        : 1番=物理N-1（反対端）→ 番号が増えると origin 側へ
+ * ・center-out : 中央振り分け。奇数を中心の片翼、偶数をもう片翼に、中央から外側へ
+ */
+export function seatPhysicalIndex(
   seat: number,
   seatsPerRow: number,
   numbering: Block['seatNumbering'],
 ): number {
-  const i = seat - 1; // 0-based
-  const center = (seatsPerRow - 1) / 2;
+  const N = seatsPerRow;
   switch (numbering) {
     case 'ltr':
-      // 1番が最も左(スロット 0) → 右へ増える。中心を 0 に平行移動。
-      return i - center;
+      return seat - 1;
     case 'rtl':
-      // 1番が最も右 → 左へ増える。
-      return center - i;
+      return N - seat;
     case 'center-out': {
-      // 日本の会場に多い「中央振り分け」。
-      // 中央から外側へ、奇数を右翼・偶数を左翼に割り当てる。
-      // 奇数 1,3,5... → 右へ +0.5, +1.5, +2.5 ...（席は中心線の両脇に並ぶ）
-      // 偶数 2,4,6... → 左へ -0.5, -1.5, -2.5 ...
-      const step = Math.floor(i / 2); // 0,0,1,1,2,2,...
-      const isRight = seat % 2 === 1; // 奇数=右
-      const magnitude = step + 0.5;
-      return isRight ? magnitude : -magnitude;
+      // 奇数 1,3,5.. は +(seat-1)/2、偶数 2,4,6.. は -(seat/2) を中央スロットに加える
+      const rel = seat % 2 === 1 ? (seat - 1) / 2 : -(seat / 2);
+      return Math.floor(N / 2) + rel;
     }
   }
 }
 
-/** 直線ブロックの座席座標 */
+/**
+ * 直線ブロック用：1番席(origin)を基準にした横方向の相対 index（席ピッチ単位）。
+ * rel(seat) = physicalIndex(seat) - physicalIndex(1)。rel(1)=0。
+ */
+export function seatRelIndex(
+  seat: number,
+  seatsPerRow: number,
+  numbering: Block['seatNumbering'],
+): number {
+  return (
+    seatPhysicalIndex(seat, seatsPerRow, numbering) -
+    seatPhysicalIndex(1, seatsPerRow, numbering)
+  );
+}
+
+/** 直線ブロックの座席座標。origin=1番席（§4.3）。 */
 function straightSeatPosition(block: Block, ref: SeatRef): Vec3 {
   const facingRad = degToRad(block.facing);
   const forward: Vec3 = [Math.sin(facingRad), 0, Math.cos(facingRad)];
@@ -61,7 +77,7 @@ function straightSeatPosition(block: Block, ref: SeatRef): Vec3 {
   const rightDir: Vec3 = [Math.cos(facingRad), 0, -Math.sin(facingRad)];
 
   const r = ref.row - 1;
-  const lateral = seatLateralSlot(ref.seat, block.seatsPerRow, block.seatNumbering);
+  const rel = seatRelIndex(ref.seat, block.seatsPerRow, block.seatNumbering);
 
   const rowOffset: Vec3 = [
     rowDir[0] * r * block.rowPitch,
@@ -69,29 +85,29 @@ function straightSeatPosition(block: Block, ref: SeatRef): Vec3 {
     rowDir[2] * r * block.rowPitch,
   ];
   const seatOffset: Vec3 = [
-    rightDir[0] * lateral * block.seatPitch,
+    rightDir[0] * rel * block.seatPitch,
     0,
-    rightDir[2] * lateral * block.seatPitch,
+    rightDir[2] * rel * block.seatPitch,
   ];
   return add(add(block.origin, rowOffset), seatOffset);
 }
 
 /**
  * 湾曲ブロックの座席座標。
- * curve.radius を1列目(row=1)の半径とし、後方の列ほど半径が増える(外側)。
- * 席は arcStartDeg→arcEndDeg を等分し、角度(+z基準)で円周上に配置する。
- * y は origin.y + 段差。
+ * 席は宣言された円弧 [arcStartDeg, arcEndDeg] 全体に等分配置する（arc端点を尊重）。
+ * 物理スロット index を 0..N-1 とし、fraction = index/(N-1) で arcStart→arcEnd を補間。
+ * どの端に1番席が来るかは seatNumbering（physicalIndex）で決まる。
+ * radius は curve.radius を1列目とし、後方の列ほど rowPitch ぶん外側へ。y は origin.y + 段差。
  */
 function curvedSeatPosition(block: Block, ref: SeatRef): Vec3 {
   const c = block.curve!;
   const r = ref.row - 1;
   const radius = c.radius + r * block.rowPitch;
 
-  const lateralSlot = seatLateralSlot(ref.seat, block.seatsPerRow, block.seatNumbering);
-  // スロットを角度に変換：席ピッチ(m) を1列目半径での弧長とみなし角度換算。
-  const anglePerSeatDeg = ((block.seatPitch / c.radius) * 180) / Math.PI;
-  const midDeg = (c.arcStartDeg + c.arcEndDeg) / 2;
-  const angleDeg = midDeg + lateralSlot * anglePerSeatDeg;
+  const N = block.seatsPerRow;
+  const idx = seatPhysicalIndex(ref.seat, N, block.seatNumbering);
+  const fraction = N > 1 ? idx / (N - 1) : 0.5;
+  const angleDeg = c.arcStartDeg + fraction * (c.arcEndDeg - c.arcStartDeg);
   const angleRad = degToRad(angleDeg);
 
   const x = c.centerX + radius * Math.sin(angleRad);
