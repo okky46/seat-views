@@ -38,4 +38,15 @@ describe('CurveSchema: 長すぎる/degenerate な弧を検証で拒否（Codex 
     expect(isValidCurveSpan(0, 270)).toBe(false);
     expect(isValidCurveSpan(0, 360)).toBe(false);
   });
+
+  it('逆順の端点は「補角の長い弧」として拒否される（仕様・CCW昇順で書く）', () => {
+    // 120→60 は補角300°、10→350 は補角340° と解釈され拒否。
+    // 意図した短い弧は 60→120 / 350→10 と +方向昇順で書き、席の向きは seatNumbering で表す。
+    expect(isValidCurveSpan(120, 60)).toBe(false);
+    expect(isValidCurveSpan(10, 350)).toBe(false);
+    expect(() => CurveSchema.parse(curve(120, 60))).toThrow();
+    // 正しい書き方（昇順）は許可される
+    expect(() => CurveSchema.parse(curve(60, 120))).not.toThrow();
+    expect(() => CurveSchema.parse(curve(350, 10))).not.toThrow();
+  });
 });

@@ -33,7 +33,10 @@ export const CurveSchema = z
     const sweep = arcSweepDeg(c.arcStartDeg, c.arcEndDeg);
     return sweep > 0 && sweep < MAX_CURVE_SPAN_DEG;
   }, {
-    message: `湾曲ブロックのスパン(arcStart→arcEnd, +方向)は 0°超〜${MAX_CURVE_SPAN_DEG}°未満にしてください。それ以上/0・360°は複数ブロックに分割してください`,
+    message:
+      `湾曲ブロックは arcStart→arcEnd を +方向(CCW)昇順で、スパン 0°超〜${MAX_CURVE_SPAN_DEG}°未満で書いてください。` +
+      `席の並び向き（どちら端が1番か）は seatNumbering で表すため、端点を逆順(例 120→60)にする必要はありません` +
+      `（逆順は補角の長い弧と解釈され拒否されます）。0/360°や180°以上の弧は複数ブロックに分割してください`,
   });
 export type Curve = z.infer<typeof CurveSchema>;
 

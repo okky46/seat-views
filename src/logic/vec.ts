@@ -7,7 +7,10 @@ export const radToDeg = (r: number): number => (r * 180) / Math.PI;
 /**
  * 円弧のスイープ量（度, [0,360)）。arcStart から arcEnd へ +方向(CCW)に回る量。
  * 0°(360°) 跨ぎも自然に扱える（例: 350→10 は 20）。
- * 席の並び向き（どちら端が1番か）は seatNumbering が担うため、弧は常に +方向で解釈してよい。
+ *
+ * 契約: 弧は常に +方向(CCW)昇順で書く。席の並び向き（どちら端が1番か）は seatNumbering が
+ * 担うため、端点を逆順にする必要はない。逆順(例 120→60)は補角の長い弧(300°)と解釈され、
+ * isValidCurveSpan/CurveSchema で拒否される（意図した60°弧は 60→120 と書く）。
  */
 export const arcSweepDeg = (arcStartDeg: number, arcEndDeg: number): number =>
   (((arcEndDeg - arcStartDeg) % 360) + 360) % 360;
