@@ -12,11 +12,20 @@ const venueModules = import.meta.glob('../../data/venues/*.json', { eager: true 
 
 let cachedVenues: Venue[] | null = null;
 
+/** 開発用サンプル会場（実在しない）。トップ一覧では実在会場より下に表示する（P3 B-3）。 */
+const isSampleVenue = (v: Venue) => v.id.startsWith('sample');
+
 export function getAllVenues(): Venue[] {
   if (cachedVenues) return cachedVenues;
   cachedVenues = Object.values(venueModules)
     .map((m) => parseVenue(m.default))
-    .sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+    // 実在会場を上、サンプル会場を下に。各グループ内は会場名の五十音順。
+    .sort((a, b) => {
+      const sa = isSampleVenue(a) ? 1 : 0;
+      const sb = isSampleVenue(b) ? 1 : 0;
+      if (sa !== sb) return sa - sb;
+      return a.name.localeCompare(b.name, 'ja');
+    });
   return cachedVenues;
 }
 
