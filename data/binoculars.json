@@ -1,0 +1,95 @@
+{
+  "_comment": "プレースホルダ。運用者が product の productName/affiliateUrl 等と affiliate タグを差し替える。実在製品名・実タグはハードコードしない（要件 §4.6 / 依頼プロンプト 5）。",
+  "affiliate": {
+    "amazonTag": "",
+    "rakutenScid": "",
+    "amazonSearchBase": "https://www.amazon.co.jp/s",
+    "rakutenSearchBase": "https://search.rakuten.co.jp/search/mall/"
+  },
+  "entries": [
+    {
+      "type": "product",
+      "magnificationRange": [4, 6],
+      "isImageStabilized": false,
+      "comment": "近距離〜中距離向けの軽量モデル（プレースホルダ）",
+      "priority": 10,
+      "productName": "【プレースホルダ】軽量コンパクト双眼鏡 6倍",
+      "affiliateUrlAmazon": "",
+      "affiliateUrlRakuten": "",
+      "priceBand": "〜5,000円"
+    },
+    {
+      "type": "product",
+      "magnificationRange": [8, 10],
+      "isImageStabilized": false,
+      "comment": "定番の手持ちレンジ（プレースホルダ）",
+      "priority": 10,
+      "productName": "【プレースホルダ】スタンダード双眼鏡 10倍",
+      "affiliateUrlAmazon": "",
+      "affiliateUrlRakuten": "",
+      "priceBand": "5,000〜15,000円"
+    },
+    {
+      "type": "product",
+      "magnificationRange": [8, 10],
+      "isImageStabilized": false,
+      "comment": "明るいレンズの中級モデル（プレースホルダ）",
+      "priority": 20,
+      "productName": "【プレースホルダ】明るいレンズの双眼鏡 8倍",
+      "affiliateUrlAmazon": "",
+      "affiliateUrlRakuten": "",
+      "priceBand": "10,000〜20,000円"
+    },
+    {
+      "type": "product",
+      "magnificationRange": [10, 12],
+      "isImageStabilized": false,
+      "comment": "遠距離をやや手持ちで（プレースホルダ）",
+      "priority": 30,
+      "productName": "【プレースホルダ】高倍率双眼鏡 12倍",
+      "affiliateUrlAmazon": "",
+      "affiliateUrlRakuten": "",
+      "priceBand": "15,000〜30,000円"
+    },
+    {
+      "type": "product",
+      "magnificationRange": [12, 16],
+      "isImageStabilized": true,
+      "comment": "遠距離・スタンド後方向けの防振モデル（プレースホルダ）",
+      "priority": 10,
+      "productName": "【プレースホルダ】防振双眼鏡 14倍",
+      "affiliateUrlAmazon": "",
+      "affiliateUrlRakuten": "",
+      "priceBand": "30,000〜60,000円"
+    },
+    {
+      "type": "product",
+      "magnificationRange": [12, 16],
+      "isImageStabilized": true,
+      "comment": "上位防振モデル（プレースホルダ）",
+      "priority": 20,
+      "productName": "【プレースホルダ】防振双眼鏡 16倍 上位機",
+      "affiliateUrlAmazon": "",
+      "affiliateUrlRakuten": "",
+      "priceBand": "60,000円〜"
+    },
+    {
+      "type": "search",
+      "magnificationRange": [4, 16],
+      "isImageStabilized": false,
+      "comment": "掲載商品が見つからないときのフォールバック検索",
+      "priority": 999,
+      "searchQuery": "ライブ 双眼鏡 コンサート",
+      "malls": ["amazon", "rakuten"]
+    },
+    {
+      "type": "search",
+      "magnificationRange": [12, 16],
+      "isImageStabilized": true,
+      "comment": "防振モデルの検索フォールバック",
+      "priority": 998,
+      "searchQuery": "防振双眼鏡 12倍",
+      "malls": ["amazon", "rakuten"]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+---
+import Base from '@/layouts/Base.astro';
+import { copy } from '@/config/copy';
+---
+
+<Base title={`プライバシーポリシー — ${copy.siteName}`}>
+  <article class="prose">
+    <h1>プライバシーポリシー</h1>
+    <h2>アクセス解析</h2>
+    <p>
+      本サービスは Cloudflare Web Analytics を利用してアクセス状況を把握する場合があります。個人を特定する情報は収集しません。
+    </p>
+    <h2>広告（Google AdSense）</h2>
+    <p>
+      本サービスは第三者配信の広告サービス（Google AdSense）を利用する場合があります。広告配信事業者は、ユーザーの興味に応じた広告を表示するためにCookieを使用することがあります。
+      Cookieを無効にする設定、およびGoogleの広告設定については各社のポリシーをご確認ください。
+    </p>
+    <h2>アフィリエイト</h2>
+    <p>
+      双眼鏡等の商品リンクにはAmazonアソシエイト・楽天アフィリエイト等のプログラムを利用する場合があり、これらのリンク経由の購入に伴いCookieが使用されることがあります。
+    </p>
+    <h2>ローカルストレージ</h2>
+    <p>
+      閲覧設定（直近の座席・表示設定、初回ガイドの表示済み状態）をブラウザのローカルストレージに保存します。サーバーには送信されません。
+    </p>
+    <h2>お問い合わせ</h2>
+    <p>プライバシーに関するお問い合わせは <a href="/contact">お問い合わせ</a> よりお願いします。</p>
+  </article>
+</Base>
+
+<style>
+  .prose {
+    max-width: 720px;
+    line-height: 1.8;
+  }
+  .prose h1 {
+    font-size: 26px;
+  }
+  .prose h2 {
+    font-size: 18px;
+    margin-top: 26px;
+  }
+</style>

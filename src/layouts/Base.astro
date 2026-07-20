@@ -1,0 +1,112 @@
+---
+import '@/styles/global.css';
+import { copy } from '@/config/copy';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** ビューアページはフルスクリーン（フッター等を出さない） */
+  fullscreen?: boolean;
+}
+const { title, description = copy.tagline, fullscreen = false } = Astro.props;
+const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎤</text></svg>" />
+  </head>
+  <body>
+    {
+      fullscreen ? (
+        <slot />
+      ) : (
+        <div class="page">
+          <header class="site-header">
+            <a href="/" class="site-logo">🎤 {copy.siteName}</a>
+            <nav class="site-nav">
+              <a href="/about">About</a>
+              <a href="/terms">免責</a>
+              <a href="/privacy">プライバシー</a>
+            </nav>
+          </header>
+          <main class="site-main">
+            <slot />
+          </main>
+          <footer class="site-footer">
+            <p>{copy.disclaimerShort}</p>
+            <p class="site-footer__links">
+              <a href="/about">About</a> ・ <a href="/terms">免責・利用規約</a> ・
+              <a href="/privacy">プライバシーポリシー</a> ・ <a href="/contact">お問い合わせ</a>
+            </p>
+            <p class="site-footer__note">© {new Date().getFullYear()} {copy.siteName}（非公式）</p>
+          </footer>
+        </div>
+      )
+    }
+    {
+      analyticsToken && (
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={`{"token": "${analyticsToken}"}`}
+        />
+      )
+    }
+    <style>
+      .page {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 16px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .site-logo {
+        font-weight: 800;
+        font-size: 20px;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .site-nav {
+        display: flex;
+        gap: 14px;
+        font-size: 14px;
+      }
+      .site-main {
+        flex: 1;
+      }
+      .site-footer {
+        border-top: 1px solid #2a2e40;
+        margin-top: 40px;
+        padding: 20px 0 40px;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+      .site-footer__links {
+        margin: 8px 0;
+      }
+      .site-footer__note {
+        font-size: 11px;
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,223 @@
+{
+  "id": "sample-arena",
+  "name": "サンプルアリーナ",
+  "nameEn": "Sample Arena",
+  "location": "架空県サンプル市（ダミーデータ）",
+  "capacity": 6500,
+  "environment": "indoor",
+  "floor": { "shape": "oval", "width": 78, "depth": 114 },
+  "roofHeight": 24,
+  "landmarkNotes": [
+    "楕円フロア",
+    "可動センタースタンド",
+    "大型ビジョン",
+    "PA卓",
+    "照明タワー"
+  ],
+  "landmarks": [
+    { "id": "screen-main", "kind": "screen", "label": "大型ビジョン", "pos": [0, 8, -52], "size": [22, 9, 1] },
+    { "id": "pa-desk", "kind": "pa", "label": "PA卓", "pos": [0, 1, 30], "size": [7, 2, 4] },
+    { "id": "light-tower-l", "kind": "light_tower", "label": "照明タワー(下手)", "pos": [-30, 8, -38], "size": [2, 16, 2] },
+    { "id": "light-tower-r", "kind": "light_tower", "label": "照明タワー(上手)", "pos": [30, 8, -38], "size": [2, 16, 2] }
+  ],
+  "stands": [
+    {
+      "id": "stand-south",
+      "name": "スタンド南（正面）",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "S-A", "origin": [-20, 1.4, 40], "facing": 180,
+          "rows": 20, "seatsPerRow": 40, "rowPitch": 0.9, "seatPitch": 0.5,
+          "riserPerRow": 0.4, "rowLabels": "numeric", "seatNumbering": "center-out",
+          "color": "#ff4d8d"
+        },
+        {
+          "id": "S-B", "origin": [20, 1.4, 40], "facing": 180,
+          "rows": 20, "seatsPerRow": 40, "rowPitch": 0.9, "seatPitch": 0.5,
+          "riserPerRow": 0.4, "rowLabels": "numeric", "seatNumbering": "center-out",
+          "color": "#ff7ab0"
+        }
+      ]
+    },
+    {
+      "id": "stand-east",
+      "name": "スタンド東（上手側・湾曲）",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "E-A", "origin": [42, 1.4, 0], "facing": 270,
+          "rows": 18, "seatsPerRow": 50, "rowPitch": 0.9, "seatPitch": 0.5,
+          "riserPerRow": 0.4, "rowLabels": "alpha", "seatNumbering": "ltr",
+          "curve": { "centerX": 0, "centerZ": 0, "radius": 42, "arcStartDeg": 60, "arcEndDeg": 120 },
+          "color": "#22d3ee"
+        }
+      ]
+    },
+    {
+      "id": "stand-west",
+      "name": "スタンド西（下手側・湾曲）",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "W-A", "origin": [-42, 1.4, 0], "facing": 90,
+          "rows": 18, "seatsPerRow": 50, "rowPitch": 0.9, "seatPitch": 0.5,
+          "riserPerRow": 0.4, "rowLabels": "alpha", "seatNumbering": "rtl",
+          "curve": { "centerX": 0, "centerZ": 0, "radius": 42, "arcStartDeg": 240, "arcEndDeg": 300 },
+          "color": "#a3e635"
+        }
+      ]
+    },
+    {
+      "id": "stand-north",
+      "name": "スタンド北（ステージ裏）",
+      "kind": "fixed",
+      "blocks": [
+        {
+          "id": "N-A", "origin": [0, 1.2, -50], "facing": 0,
+          "rows": 10, "seatsPerRow": 30, "rowPitch": 0.9, "seatPitch": 0.5,
+          "riserPerRow": 0.4, "rowLabels": "numeric", "seatNumbering": "center-out",
+          "color": "#facc15"
+        }
+      ]
+    },
+    {
+      "id": "center-east",
+      "name": "センター東（可動）",
+      "kind": "retractable",
+      "blocks": [
+        {
+          "id": "CE-A", "origin": [26, 0.8, -12.75], "facing": 270,
+          "rows": 8, "seatsPerRow": 20, "rowPitch": 0.85, "seatPitch": 0.5,
+          "riserPerRow": 0.3, "rowLabels": "numeric", "seatNumbering": "ltr",
+          "color": "#38bdf8"
+        }
+      ]
+    },
+    {
+      "id": "center-west",
+      "name": "センター西（可動）",
+      "kind": "retractable",
+      "blocks": [
+        {
+          "id": "CW-A", "origin": [-26, 0.8, -3.25], "facing": 90,
+          "rows": 8, "seatsPerRow": 20, "rowPitch": 0.85, "seatPitch": 0.5,
+          "riserPerRow": 0.3, "rowLabels": "numeric", "seatNumbering": "ltr",
+          "color": "#4ade80"
+        }
+      ]
+    }
+  ],
+  "stagePatterns": [
+    {
+      "id": "end_with_runway",
+      "type": "end_with_runway",
+      "label": "エンドステージ＋センター花道",
+      "stage": { "origin": [0, 0, -45], "width": 30, "depth": 12, "height": 1.6 },
+      "runway": {
+        "path": [[0, -39], [0, -5]], "width": 4, "height": 1.6,
+        "centerStage": { "at": [0, -5], "width": 8, "depth": 8 }
+      },
+      "micCenter": [0, 1.6, -42],
+      "performerPresets": [
+        { "id": "center", "label": "センター", "pos": [0, 1.6, -42] },
+        { "id": "shimote", "label": "下手端", "pos": [-12, 1.6, -42] },
+        { "id": "kamite", "label": "上手端", "pos": [12, 1.6, -42] },
+        { "id": "runway_tip", "label": "花道先端", "pos": [0, 1.6, -5] }
+      ],
+      "arenaLayoutId": "arena_end_runway",
+      "confidence": "estimated",
+      "notes": "近年のアイドル・アーティスト公演で頻出の構成（ダミー）",
+      "obstructedBlockIds": ["N-A"],
+      "sources": ["ダミーデータ（サンプル会場のためエンジン検証用）"]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "エンドステージ（花道なし）",
+      "stage": { "origin": [0, 0, -45], "width": 30, "depth": 12, "height": 1.6 },
+      "micCenter": [0, 1.6, -42],
+      "performerPresets": [
+        { "id": "center", "label": "センター", "pos": [0, 1.6, -42] },
+        { "id": "shimote", "label": "下手端", "pos": [-12, 1.6, -42] },
+        { "id": "kamite", "label": "上手端", "pos": [12, 1.6, -42] }
+      ],
+      "arenaLayoutId": "arena_end",
+      "confidence": "estimated",
+      "notes": "花道なしのシンプル構成（ダミー）",
+      "obstructedBlockIds": ["N-A"],
+      "sources": ["ダミーデータ"]
+    },
+    {
+      "id": "center",
+      "type": "center",
+      "label": "センターステージ（360度）",
+      "stage": { "origin": [0, 0, 0], "width": 14, "depth": 14, "height": 1.6 },
+      "micCenter": [0, 1.6, 0],
+      "performerPresets": [
+        { "id": "center", "label": "センター", "pos": [0, 1.6, 0] },
+        { "id": "north", "label": "北エッジ", "pos": [0, 1.6, -6] },
+        { "id": "south", "label": "南エッジ", "pos": [0, 1.6, 6] },
+        { "id": "east", "label": "東エッジ", "pos": [6, 1.6, 0] },
+        { "id": "west", "label": "西エッジ", "pos": [-6, 1.6, 0] }
+      ],
+      "arenaLayoutId": "arena_center",
+      "confidence": "estimated",
+      "notes": "360度センターステージ（ダミー）。全周から見える構成",
+      "sources": ["ダミーデータ"]
+    }
+  ],
+  "arenaLayouts": [
+    {
+      "id": "arena_end",
+      "blocks": [
+        { "id": "A1", "origin": [-19.25, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#f472b6" },
+        { "id": "B1", "origin": [-7.25, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#fb7185" },
+        { "id": "C1", "origin": [0, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "center-out", "color": "#f59e0b" },
+        { "id": "D1", "origin": [16.75, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#34d399" },
+        { "id": "E1", "origin": [28.75, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#22d3ee" },
+        { "id": "A2", "origin": [-19.25, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#e879f9" },
+        { "id": "B2", "origin": [-7.25, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#c084fc" },
+        { "id": "C2", "origin": [0, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "center-out", "color": "#818cf8" },
+        { "id": "D2", "origin": [16.75, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#60a5fa" },
+        { "id": "E2", "origin": [28.75, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#38bdf8" }
+      ],
+      "confidence": "estimated",
+      "sources": ["過去公演の座席表報告からの推定（ダミー）"]
+    },
+    {
+      "id": "arena_end_runway",
+      "blocks": [
+        { "id": "A1", "origin": [-19.75, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 18, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#f472b6" },
+        { "id": "B1", "origin": [-7.25, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 16, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#fb7185" },
+        { "id": "D1", "origin": [14.75, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 16, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#34d399" },
+        { "id": "E1", "origin": [28.25, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 18, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#22d3ee" },
+        { "id": "A2", "origin": [-19.75, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 18, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#e879f9" },
+        { "id": "B2", "origin": [-7.25, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 16, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#c084fc" },
+        { "id": "D2", "origin": [14.75, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 16, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#60a5fa" },
+        { "id": "E2", "origin": [28.25, 0, -12], "facing": 180, "rows": 12, "seatsPerRow": 18, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#38bdf8" }
+      ],
+      "confidence": "estimated",
+      "sources": ["花道を挟む左右2ブロック構成の推定（ダミー）"]
+    },
+    {
+      "id": "arena_center",
+      "blocks": [
+        { "id": "CN", "origin": [0, 0, -12], "facing": 0, "rows": 8, "seatsPerRow": 24, "rowPitch": 0.85, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "center-out", "color": "#f59e0b" },
+        { "id": "CS", "origin": [0, 0, 12], "facing": 180, "rows": 8, "seatsPerRow": 24, "rowPitch": 0.85, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "center-out", "color": "#ec4899" },
+        { "id": "CE", "origin": [12, 0, 0], "facing": 270, "rows": 8, "seatsPerRow": 24, "rowPitch": 0.85, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "center-out", "color": "#22d3ee" },
+        { "id": "CW", "origin": [-12, 0, 0], "facing": 90, "rows": 8, "seatsPerRow": 24, "rowPitch": 0.85, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "center-out", "color": "#a3e635" }
+      ],
+      "confidence": "estimated",
+      "sources": ["360度センター構成の推定（ダミー）"]
+    }
+  ],
+  "defaultStagePatternId": "end_with_runway",
+  "dataMeta": {
+    "dimensionSources": [
+      { "field": "floor", "source": "エンジン検証用ダミー（実在会場ではない）", "confidence": "estimated" }
+    ],
+    "lastReviewed": "2026-07-19",
+    "disclaimer": true
+  }
+}

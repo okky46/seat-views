@@ -1,0 +1,35 @@
+---
+import Base from '@/layouts/Base.astro';
+import { copy } from '@/config/copy';
+---
+
+<Base title={`お問い合わせ — ${copy.siteName}`}>
+  <article class="prose">
+    <h1>お問い合わせ</h1>
+    <p>
+      データの誤り（座席配置・ステージ構成・寸法等）のご指摘、双眼鏡リンクの不備報告、その他のお問い合わせは、以下よりお願いします。
+    </p>
+    <p>
+      <a class="btn btn--accent" href="mailto:example@example.com?subject=SeatViewへのお問い合わせ">
+        メールで問い合わせる
+      </a>
+    </p>
+    <p class="muted">
+      ※メールアドレスは運用時に差し替えてください（プレースホルダ）。会場データの修正提案はGitHubのIssue等での受付も検討しています。
+    </p>
+  </article>
+</Base>
+
+<style>
+  .prose {
+    max-width: 720px;
+    line-height: 1.8;
+  }
+  .prose h1 {
+    font-size: 26px;
+  }
+  .prose .muted {
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>

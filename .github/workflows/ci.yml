@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      # データ検証（zodスキーマ + 座席座標の健全性）
+      - run: npm run validate:data
+      # 計算ロジックのユニットテスト
+      - run: npm test
+      # 型検査
+      - run: npm run typecheck
+      # 静的ビルド
+      - run: npm run build

@@ -1,0 +1,29 @@
+---
+import Base from '@/layouts/Base.astro';
+import { getAllVenues, getVenueById, getBinoculars } from '@/lib/venues';
+import ViewerApp from '@/components/ViewerApp';
+
+export function getStaticPaths() {
+  return getAllVenues().map((v) => ({ params: { id: v.id } }));
+}
+
+const { id } = Astro.params;
+const venue = getVenueById(id!);
+if (!venue) {
+  return Astro.redirect('/404');
+}
+const binoculars = getBinoculars();
+const title = `${venue.name} 座席からの見え方 3Dシミュレーター`;
+const description = `${venue.name}の座席からステージがどう見えるかを3Dで確認。距離・演者の見かけサイズ・双眼鏡の推奨倍率まで。ステージ配置${venue.stagePatterns.length}パターン対応（非公式）。`;
+---
+
+<Base title={title} description={description} fullscreen>
+  <ViewerApp venue={venue} binoculars={binoculars} client:only="react" />
+  <noscript>
+    <div style="padding:20px;color:#eee;background:#0a0b12;min-height:100vh;">
+      <h1>{venue.name}</h1>
+      <p>この3DシミュレーターはJavaScriptが必要です。{description}</p>
+      <p><a href="/">会場一覧へ戻る</a></p>
+    </div>
+  </noscript>
+</Base>
