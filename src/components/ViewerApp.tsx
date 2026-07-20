@@ -300,7 +300,10 @@ export default function ViewerApp({
             viewMode={viewMode}
             seatEye={seatEye}
             currentSeatPos={currentSeatPos}
-            lookTarget={performerPos}
+            // 座席視点の既定視線はメインステージ基準点(micCenter)を向く（FR-03 v1.6追記）。
+            // 演者ダミーの位置には追従しない（演者を見るのはユーザーの首振り操作）。
+            // HUDの距離・視角・双眼鏡推奨は引き続き performerPos 基準（measurement 側）。
+            lookTarget={model.stage.micCenter}
             fov={fov}
             onFovChange={(f) => {
               setPreviewMag(null);
