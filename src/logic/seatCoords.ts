@@ -29,6 +29,28 @@ export interface SeatRef {
 }
 
 /**
+ * その列の席数。台形ブロック（seatsPerRowByRow）なら列ごとの値、なければ一定の seatsPerRow。
+ * 座席座標・付番・列挙・席数の単一の情報源。
+ */
+export function seatsInRow(block: Block, row: number): number {
+  const byRow = block.seatsPerRowByRow;
+  if (byRow && row >= 1 && row <= byRow.length) return byRow[row - 1];
+  return block.seatsPerRow;
+}
+
+/**
+ * ブロック内通路（aisle）による横方向の追加オフセット(m)。
+ * 物理スロット physIndex までに通過する通路本数 × aisleWidth。直線ブロックのみ。
+ */
+function aisleShiftAt(block: Block, physIndex: number): number {
+  const aisles = block.aisles;
+  if (!aisles || aisles.length === 0) return 0;
+  let count = 0;
+  for (const a of aisles) if (physIndex >= a) count++;
+  return count * block.aisleWidth;
+}
+
+/**
  * 物理スロット index（0..N-1）を返す。origin から rightDir 方向に並ぶ物理的な席位置。
  * 付番規則ごとに「席番号 → 物理スロット」を対応づける。
  * ・ltr        : 1番=物理0（origin側の端）→ 昇順に右へ
@@ -69,7 +91,7 @@ export function seatRelIndex(
   );
 }
 
-/** 直線ブロックの座席座標。origin=1番席（§4.3）。 */
+/** 直線ブロックの座席座標。origin=1番席（§4.3）。台形(列可変)・通路(aisle)対応。 */
 function straightSeatPosition(block: Block, ref: SeatRef): Vec3 {
   const facingRad = degToRad(block.facing);
   const forward: Vec3 = [Math.sin(facingRad), 0, Math.cos(facingRad)];
@@ -77,18 +99,19 @@ function straightSeatPosition(block: Block, ref: SeatRef): Vec3 {
   const rightDir: Vec3 = [Math.cos(facingRad), 0, -Math.sin(facingRad)];
 
   const r = ref.row - 1;
-  const rel = seatRelIndex(ref.seat, block.seatsPerRow, block.seatNumbering);
+  const N = seatsInRow(block, ref.row);
+  const physSelf = seatPhysicalIndex(ref.seat, N, block.seatNumbering);
+  const phys1 = seatPhysicalIndex(1, N, block.seatNumbering);
+  // 1番席(origin)基準の横方向位置。通路は物理スロット順の隙間として加算（席番号は連続）
+  const lateral =
+    (physSelf - phys1) * block.seatPitch + (aisleShiftAt(block, physSelf) - aisleShiftAt(block, phys1));
 
   const rowOffset: Vec3 = [
     rowDir[0] * r * block.rowPitch,
     r * block.riserPerRow,
     rowDir[2] * r * block.rowPitch,
   ];
-  const seatOffset: Vec3 = [
-    rightDir[0] * rel * block.seatPitch,
-    0,
-    rightDir[2] * rel * block.seatPitch,
-  ];
+  const seatOffset: Vec3 = [rightDir[0] * lateral, 0, rightDir[2] * lateral];
   return add(add(block.origin, rowOffset), seatOffset);
 }
 
@@ -109,7 +132,7 @@ function curvedSeatPosition(block: Block, ref: SeatRef): Vec3 {
   const r = ref.row - 1;
   const radius = c.radius + r * block.rowPitch;
 
-  const N = block.seatsPerRow;
+  const N = seatsInRow(block, ref.row);
   const idx = seatPhysicalIndex(ref.seat, N, block.seatNumbering);
   const fraction = N > 1 ? idx / (N - 1) : 0.5;
   const angleDeg = c.arcStartDeg + fraction * arcSweepDeg(c.arcStartDeg, c.arcEndDeg);
@@ -141,7 +164,7 @@ export function seatFrame(block: Block, ref: SeatRef): SeatFrameXZ {
   const pos = seatPosition(block, ref);
   if (block.curve) {
     const c = block.curve;
-    const N = block.seatsPerRow;
+    const N = seatsInRow(block, ref.row);
     const idx = seatPhysicalIndex(ref.seat, N, block.seatNumbering);
     const fraction = N > 1 ? idx / (N - 1) : 0.5;
     const angleRad = degToRad(c.arcStartDeg + fraction * arcSweepDeg(c.arcStartDeg, c.arcEndDeg));
@@ -164,7 +187,8 @@ export function seatFrame(block: Block, ref: SeatRef): SeatFrameXZ {
 export function allSeatPositions(block: Block): { ref: SeatRef; pos: Vec3 }[] {
   const out: { ref: SeatRef; pos: Vec3 }[] = [];
   for (let row = 1; row <= block.rows; row++) {
-    for (let seat = 1; seat <= block.seatsPerRow; seat++) {
+    const n = seatsInRow(block, row);
+    for (let seat = 1; seat <= n; seat++) {
       out.push({ ref: { row, seat }, pos: seatPosition(block, { row, seat }) });
     }
   }
@@ -174,11 +198,12 @@ export function allSeatPositions(block: Block): { ref: SeatRef; pos: Vec3 }[] {
 /** ブロック中央（フォールバック視点用）の座席座標 */
 export function blockCenterPosition(block: Block): Vec3 {
   const midRow = Math.ceil(block.rows / 2);
-  const midSeat = Math.ceil(block.seatsPerRow / 2);
+  const midSeat = Math.ceil(seatsInRow(block, midRow) / 2);
   return seatPosition(block, { row: midRow, seat: midSeat });
 }
 
-/** ブロックの総座席数 */
+/** ブロックの総座席数（台形は列ごとの合計） */
 export function blockSeatCount(block: Block): number {
+  if (block.seatsPerRowByRow) return block.seatsPerRowByRow.reduce((a, b) => a + b, 0);
   return block.rows * block.seatsPerRow;
 }
