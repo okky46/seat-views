@@ -1,5 +1,11 @@
 import type { Venue, Block, StagePattern } from '@/data/schema/venue';
-import { allSeatPositions, seatPosition, blockCenterPosition, seatsInRow } from '@/logic/seatCoords';
+import {
+  allSeatPositions,
+  seatPosition,
+  blockCenterPosition,
+  seatsInRow,
+  seatFrame,
+} from '@/logic/seatCoords';
 import { degToRad, type Vec3 } from '@/logic/vec';
 import { computeOrientedBox, type OrientedBox } from './orientedBox';
 
@@ -26,6 +32,8 @@ export interface BlockModel {
   seatNumbering: Block['seatNumbering'];
   /** 座席中心座標（インスタンシング描画用） */
   seats: Vec3[];
+  /** 各座席の向き（yawラジアン, +z基準）。座席メッシュ(背もたれ)の向き付け用 */
+  seatYaws: number[];
   seatCount: number;
   /** タップ判定・ハイライト用の直方体 */
   box: OrientedBox;
@@ -76,7 +84,12 @@ function buildBlockModel(
   colorIndex: number,
   standId?: string,
 ): BlockModel {
-  const seats = allSeatPositions(block).map((s) => s.pos);
+  const seatData = allSeatPositions(block);
+  const seats = seatData.map((s) => s.pos);
+  const seatYaws = seatData.map((s) => {
+    const f = seatFrame(block, s.ref);
+    return Math.atan2(f.forwardXZ[0], f.forwardXZ[1]); // +z基準のyaw
+  });
   const yaw = blockYaw(block);
   const box = computeOrientedBox(seats, yaw);
   const color = block.color ?? FALLBACK_COLORS[colorIndex % FALLBACK_COLORS.length];
@@ -96,6 +109,7 @@ function buildBlockModel(
     seatsPerRow: maxSeats,
     seatNumbering: block.seatNumbering,
     seats,
+    seatYaws,
     seatCount: seats.length,
     box,
     labelPos,

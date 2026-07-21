@@ -1,51 +1,33 @@
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import * as THREE from 'three';
 import { Html } from '@react-three/drei';
 import type { BlockModel } from '@/engine/venueModel';
 import type { Vec3 } from '@/logic/vec';
-
-/** ブロックの座席をインスタンシング描画（NFR-01） */
-function InstancedSeats({ seats, color }: { seats: Vec3[]; color: string }) {
-  const ref = useRef<THREE.InstancedMesh>(null);
-  useLayoutEffect(() => {
-    const mesh = ref.current;
-    if (!mesh) return;
-    const dummy = new THREE.Object3D();
-    seats.forEach((p, i) => {
-      dummy.position.set(p[0], p[1] + 0.22, p[2]);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(i, dummy.matrix);
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-  }, [seats]);
-  return (
-    <instancedMesh ref={ref} args={[undefined, undefined, seats.length]} frustumCulled={false}>
-      <boxGeometry args={[0.42, 0.4, 0.42]} />
-      <meshStandardMaterial color={color} roughness={0.8} />
-    </instancedMesh>
-  );
-}
 
 interface BlocksProps {
   blocks: BlockModel[];
   selectedBlockId?: string;
   hoveredBlockId?: string;
   obstructedIds: string[];
-  showLabels: boolean;
+  /** ブロック選択モード（俯瞰）: 原色のブロック塗り分け＋ラベルを表示 */
+  blockSelectMode: boolean;
   onHover: (id: string | undefined) => void;
   onSelect: (block: BlockModel) => void;
 }
 
 /**
- * 座席ブロックを個別メッシュとして生成し、レイキャストで直接タップ選択（FR-02）。
- * 各ブロック = タップ用ハル(半透明箱) + 座席インスタンス + フローティングラベル。
+ * 座席ブロックのタップ判定ハル＋（ブロック選択モード時の）原色ハイライト（FR-02 / FR-13）。
+ *
+ * 通常表示（リアル表示）ではハルは不可視（透明）でレイキャストのみ担う。座席の実色描画は
+ * RealisticSeating が行う。原色のカラフルな塗り分けは「ブロック選択モード」またはホバー/選択時
+ * にのみ表示する（FR-13: 通常表示はリアル、色分けは選択モードへ分離）。
  */
 export function Blocks({
   blocks,
   selectedBlockId,
   hoveredBlockId,
   obstructedIds,
-  showLabels,
+  blockSelectMode,
   onHover,
   onSelect,
 }: BlocksProps) {
@@ -55,10 +37,14 @@ export function Blocks({
         const isSelected = b.id === selectedBlockId;
         const isHovered = b.id === hoveredBlockId;
         const isObstructed = obstructedIds.includes(b.id);
+        const active = isSelected || isHovered;
+        // 塗りの不透明度: 選択モードでは常時うっすら、選択/ホバーで濃く。通常時は不可視（ホバーのみ反応）
+        const opacity = blockSelectMode
+          ? isSelected ? 0.55 : isHovered ? 0.45 : 0.18
+          : active ? 0.4 : 0.0;
+        const showLabel = blockSelectMode || active;
         return (
           <group key={`${b.area}-${b.id}`}>
-            <InstancedSeats seats={b.seats} color={b.color} />
-            {/* タップ判定ハル */}
             <mesh
               position={b.box.center}
               rotation={[0, b.box.yawRad, 0]}
@@ -81,13 +67,13 @@ export function Blocks({
               <meshStandardMaterial
                 color={b.color}
                 transparent
-                opacity={isSelected ? 0.55 : isHovered ? 0.4 : 0.16}
+                opacity={opacity}
                 emissive={b.color}
-                emissiveIntensity={isSelected ? 0.6 : isHovered ? 0.35 : 0.05}
+                emissiveIntensity={isSelected ? 0.6 : isHovered ? 0.35 : blockSelectMode ? 0.12 : 0}
                 depthWrite={false}
               />
             </mesh>
-            {showLabels && (
+            {showLabel && (
               <Html position={b.labelPos} center distanceFactor={60} pointerEvents="none" zIndexRange={[10, 0]}>
                 <div
                   style={{
@@ -98,7 +84,7 @@ export function Blocks({
                     whiteSpace: 'nowrap',
                     color: '#0b0f1a',
                     background: b.color,
-                    opacity: isSelected || isHovered ? 1 : 0.85,
+                    opacity: active ? 1 : 0.85,
                     border: isSelected ? '2px solid #fff' : 'none',
                     boxShadow: '0 2px 6px rgba(0,0,0,0.4)',
                   }}
