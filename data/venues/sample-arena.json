@@ -74,7 +74,7 @@
       "kind": "fixed",
       "blocks": [
         {
-          "id": "N-A", "origin": [0, 1.2, -50], "facing": 0,
+          "id": "N-A", "origin": [0, 1.2, -53], "facing": 0,
           "rows": 10, "seatsPerRow": 30, "rowPitch": 0.9, "seatPitch": 0.5,
           "riserPerRow": 0.4, "rowLabels": "numeric", "seatNumbering": "center-out",
           "color": "#facc15"

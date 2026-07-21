@@ -126,6 +126,40 @@ export function seatPosition(block: Block, ref: SeatRef): Vec3 {
   return block.curve ? curvedSeatPosition(block, ref) : straightSeatPosition(block, ref);
 }
 
+/**
+ * 座席の向き（XZ平面）。フットプリント矩形の生成に使う（幾何干渉検証用）。
+ * rightXZ = 隣席方向、forwardXZ = 座席が向く方向（前方）。いずれも単位ベクトル。
+ * 直線ブロックは facing、湾曲ブロックはその席の円弧角から半径方向で決める。
+ */
+export interface SeatFrameXZ {
+  pos: Vec3;
+  rightXZ: [number, number];
+  forwardXZ: [number, number];
+}
+
+export function seatFrame(block: Block, ref: SeatRef): SeatFrameXZ {
+  const pos = seatPosition(block, ref);
+  if (block.curve) {
+    const c = block.curve;
+    const N = block.seatsPerRow;
+    const idx = seatPhysicalIndex(ref.seat, N, block.seatNumbering);
+    const fraction = N > 1 ? idx / (N - 1) : 0.5;
+    const angleRad = degToRad(c.arcStartDeg + fraction * arcSweepDeg(c.arcStartDeg, c.arcEndDeg));
+    // 半径方向 outward=(sinθ,cosθ)。座席は内側(中心)を向く→forward=-outward。right=接線方向
+    return {
+      pos,
+      rightXZ: [Math.cos(angleRad), -Math.sin(angleRad)],
+      forwardXZ: [-Math.sin(angleRad), -Math.cos(angleRad)],
+    };
+  }
+  const f = degToRad(block.facing);
+  return {
+    pos,
+    rightXZ: [Math.cos(f), -Math.sin(f)],
+    forwardXZ: [Math.sin(f), Math.cos(f)],
+  };
+}
+
 /** ブロックの全座席座標を列挙（インスタンシング描画・レイキャスト用） */
 export function allSeatPositions(block: Block): { ref: SeatRef; pos: Vec3 }[] {
   const out: { ref: SeatRef; pos: Vec3 }[] = [];
