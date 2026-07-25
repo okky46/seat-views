@@ -71,7 +71,14 @@ function roofRingGeometry(pts: P2[], y: number, kIn: number, kOut: number, drop:
   return g;
 }
 
-export function VenueStructure({ venue }: { venue: Venue }) {
+/**
+ * 屋根（庇リング）の描画。
+ * 運用者判断により既定OFF（俯瞰・座席視点で客席が隠れて邪魔になるため）。
+ * ジオメトリ生成関数は残してあるので、必要になれば `showRoof` を true にするだけで復帰できる。
+ */
+const SHOW_ROOF = false;
+
+export function VenueStructure({ venue, showRoof = SHOW_ROOF }: { venue: Venue; showRoof?: boolean }) {
   const { shape, width, depth } = venue.floor;
   const roofH = venue.roofHeight;
 
@@ -80,18 +87,20 @@ export function VenueStructure({ venue }: { venue: Venue }) {
     return {
       wallGeo: wallGeometry(pts, 0, roofH),
       // 外周(1.06)から内側(0.62)へ張り出す庇。内側をわずかに下げて勾配を付ける
-      roofGeo: roofRingGeometry(pts, roofH, 0.62, 1.06, roofH * 0.12),
+      roofGeo: showRoof ? roofRingGeometry(pts, roofH, 0.62, 1.06, roofH * 0.12) : null,
     };
-  }, [shape, width, depth, roofH]);
+  }, [shape, width, depth, roofH, showRoof]);
 
   return (
     <group>
       <mesh geometry={wallGeo}>
         <meshStandardMaterial color="#171922" roughness={1} metalness={0} side={THREE.BackSide} />
       </mesh>
-      <mesh geometry={roofGeo}>
-        <meshStandardMaterial color="#0e1017" roughness={1} metalness={0} side={THREE.DoubleSide} />
-      </mesh>
+      {roofGeo && (
+        <mesh geometry={roofGeo}>
+          <meshStandardMaterial color="#0e1017" roughness={1} metalness={0} side={THREE.DoubleSide} />
+        </mesh>
+      )}
     </group>
   );
 }
