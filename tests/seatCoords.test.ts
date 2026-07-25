@@ -21,6 +21,7 @@ function baseBlock(overrides: Partial<Block> = {}): Block {
     rowLabels: 'numeric',
     seatNumbering: 'ltr',
     curve: null,
+    aisleWidth: 0.8,
     ...overrides,
   };
 }

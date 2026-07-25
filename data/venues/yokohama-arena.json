@@ -531,7 +531,7 @@
         {
           "id": "A-L",
           "origin": [
-            -3.5,
+            -5.0,
             0.0,
             -40
           ],
@@ -548,7 +548,7 @@
         {
           "id": "A-R",
           "origin": [
-            3.5,
+            5.0,
             0.0,
             -40
           ],
@@ -565,7 +565,7 @@
         {
           "id": "B-L",
           "origin": [
-            -3.5,
+            -5.0,
             0.0,
             -29
           ],
@@ -582,7 +582,7 @@
         {
           "id": "B-R",
           "origin": [
-            3.5,
+            5.0,
             0.0,
             -29
           ],
@@ -599,7 +599,7 @@
         {
           "id": "C-L",
           "origin": [
-            -3.5,
+            -5.0,
             0.0,
             -18
           ],
@@ -616,7 +616,7 @@
         {
           "id": "C-R",
           "origin": [
-            3.5,
+            5.0,
             0.0,
             -18
           ],
@@ -633,7 +633,7 @@
         {
           "id": "D-L",
           "origin": [
-            -3.5,
+            -5.0,
             0.0,
             -7
           ],
@@ -650,7 +650,7 @@
         {
           "id": "D-R",
           "origin": [
-            3.5,
+            5.0,
             0.0,
             -7
           ],
@@ -759,7 +759,7 @@
           ],
           "facing": 0,
           "rows": 16,
-          "seatsPerRow": 82,
+          "seatsPerRow": 38,
           "rowPitch": 0.85,
           "seatPitch": 0.5,
           "riserPerRow": 0,
@@ -776,7 +776,7 @@
           ],
           "facing": 180,
           "rows": 16,
-          "seatsPerRow": 82,
+          "seatsPerRow": 38,
           "rowPitch": 0.85,
           "seatPitch": 0.5,
           "riserPerRow": 0,
@@ -793,7 +793,7 @@
           ],
           "facing": 270,
           "rows": 16,
-          "seatsPerRow": 82,
+          "seatsPerRow": 38,
           "rowPitch": 0.85,
           "seatPitch": 0.5,
           "riserPerRow": 0,
@@ -810,7 +810,7 @@
           ],
           "facing": 90,
           "rows": 16,
-          "seatsPerRow": 82,
+          "seatsPerRow": 38,
           "rowPitch": 0.85,
           "seatPitch": 0.5,
           "riserPerRow": 0,

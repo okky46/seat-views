@@ -25,6 +25,7 @@
       "id": "stand-south",
       "name": "スタンド南（正面）",
       "kind": "fixed",
+      "sectionColor": "#9e3b4a",
       "blocks": [
         {
           "id": "S-A", "origin": [-20, 1.4, 40], "facing": 180,
@@ -44,6 +45,7 @@
       "id": "stand-east",
       "name": "スタンド東（上手側・湾曲）",
       "kind": "fixed",
+      "sectionColor": "#34517f",
       "blocks": [
         {
           "id": "E-A", "origin": [42, 1.4, 0], "facing": 270,
@@ -58,6 +60,7 @@
       "id": "stand-west",
       "name": "スタンド西（下手側・湾曲）",
       "kind": "fixed",
+      "sectionColor": "#34517f",
       "blocks": [
         {
           "id": "W-A", "origin": [-42, 1.4, 0], "facing": 90,
@@ -72,9 +75,10 @@
       "id": "stand-north",
       "name": "スタンド北（ステージ裏）",
       "kind": "fixed",
+      "sectionColor": "#2f6f6a",
       "blocks": [
         {
-          "id": "N-A", "origin": [0, 1.2, -50], "facing": 0,
+          "id": "N-A", "origin": [0, 1.2, -53], "facing": 0,
           "rows": 10, "seatsPerRow": 30, "rowPitch": 0.9, "seatPitch": 0.5,
           "riserPerRow": 0.4, "rowLabels": "numeric", "seatNumbering": "center-out",
           "color": "#facc15"
@@ -85,6 +89,7 @@
       "id": "center-east",
       "name": "センター東（可動）",
       "kind": "retractable",
+      "sectionColor": "#55606e",
       "blocks": [
         {
           "id": "CE-A", "origin": [26, 0.8, -12.75], "facing": 270,
@@ -98,6 +103,7 @@
       "id": "center-west",
       "name": "センター西（可動）",
       "kind": "retractable",
+      "sectionColor": "#55606e",
       "blocks": [
         {
           "id": "CW-A", "origin": [-26, 0.8, -3.25], "facing": 90,
@@ -170,6 +176,7 @@
   "arenaLayouts": [
     {
       "id": "arena_end",
+      "sectionColor": "#41444f",
       "blocks": [
         { "id": "A1", "origin": [-19.25, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#f472b6" },
         { "id": "B1", "origin": [-7.25, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 20, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#fb7185" },
@@ -187,6 +194,7 @@
     },
     {
       "id": "arena_end_runway",
+      "sectionColor": "#41444f",
       "blocks": [
         { "id": "A1", "origin": [-19.75, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 18, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#f472b6" },
         { "id": "B1", "origin": [-7.25, 0, -33], "facing": 180, "rows": 12, "seatsPerRow": 16, "rowPitch": 0.8, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "ltr", "color": "#fb7185" },
@@ -202,6 +210,7 @@
     },
     {
       "id": "arena_center",
+      "sectionColor": "#41444f",
       "blocks": [
         { "id": "CN", "origin": [0, 0, -12], "facing": 0, "rows": 8, "seatsPerRow": 24, "rowPitch": 0.85, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "center-out", "color": "#f59e0b" },
         { "id": "CS", "origin": [0, 0, 12], "facing": 180, "rows": 8, "seatsPerRow": 24, "rowPitch": 0.85, "seatPitch": 0.5, "riserPerRow": 0, "seatNumbering": "center-out", "color": "#ec4899" },

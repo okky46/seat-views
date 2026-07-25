@@ -6,3 +6,8 @@ dist/
 coverage/
 .env
 .env.*
+
+# 参照座席図（§10: 画像はコミットしない）
+refs/
+# 俯瞰QAツールの生成物（QA用の中間成果物）
+exports/

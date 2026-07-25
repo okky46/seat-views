@@ -1,9 +1,12 @@
 import * as THREE from 'three';
+import { useFrame, useThree } from '@react-three/fiber';
 import type { VenueModel, BlockModel } from '@/engine/venueModel';
 import type { LightingConfig } from '@/engine/lighting';
 import type { Vec3 } from '@/logic/vec';
-import { FloorGroup, StageMesh, Landmarks, ReferenceMarkers } from './GeometryParts';
+import { FloorGroup, StageMesh, StageFx, Landmarks, ReferenceMarkers } from './GeometryParts';
 import { Blocks, SeatMarker } from './Blocks';
+import { RealisticSeating } from './Seating';
+import { VenueStructure } from './Structure';
 import { Performer, Crowd, Penlights } from './DynamicParts';
 import { CameraRig } from './CameraRig';
 
@@ -19,6 +22,7 @@ export interface SceneProps {
   flyKey: number;
   selectedBlockId?: string;
   hoveredBlockId?: string;
+  blockSelectMode: boolean;
   onHover: (id: string | undefined) => void;
   onSelect: (block: BlockModel) => void;
   performerPos: Vec3;
@@ -27,6 +31,19 @@ export interface SceneProps {
   onPerformerMove: (p: Vec3) => void;
   showCrowd: boolean;
   crowdStanding: boolean;
+}
+
+/** 描画統計（ドローコール・三角形数）を window に出す軽量プローブ（NFR-01 計測用） */
+function PerfProbe() {
+  const { gl } = useThree();
+  useFrame(() => {
+    const info = gl.info.render;
+    (window as unknown as { __seatviewPerf?: unknown }).__seatviewPerf = {
+      calls: info.calls,
+      triangles: info.triangles,
+    };
+  });
+  return null;
 }
 
 export function Scene(props: SceneProps) {
@@ -45,8 +62,10 @@ export function Scene(props: SceneProps) {
       {/* 客席・構造物側の光（プリセットで落ちる） */}
       <ambientLight intensity={lighting.houseAmbient} />
       <directionalLight position={[40, 80, 40]} intensity={lighting.houseDirectional} />
+      {/* 反対側からの弱いフィル（座席の立体感を出す。客席の明るさに連動） */}
+      <directionalLight position={[-30, 55, -50]} intensity={lighting.houseDirectional * 0.5} color="#cdd6ff" />
       <hemisphereLight
-        args={['#8899cc', '#0a0a12', lighting.outdoorSky ? lighting.skyLightness : 0.1]}
+        args={['#8fa0d8', '#12141c', (lighting.outdoorSky ? lighting.skyLightness : 0.1) + lighting.houseAmbient * 0.25]}
       />
 
       {/* ステージ・演者は常に明るく（公演中でも演者は照らされている） */}
@@ -62,16 +81,22 @@ export function Scene(props: SceneProps) {
       <pointLight position={props.performerPos} intensity={lighting.stageSpot * 8} distance={30} />
 
       <FloorGroup venue={model.venue} />
+      <VenueStructure venue={model.venue} />
       <StageMesh stage={model.stage} stageSpot={lighting.stageSpot} />
+      <StageFx stage={model.stage} stageSpot={lighting.stageSpot} />
       <Landmarks venue={model.venue} />
       <ReferenceMarkers points={refPoints} />
 
+      {/* リアル座席（実色・個別インスタンス。通常表示） */}
+      <RealisticSeating blocks={allBlocks} />
+
+      {/* タップ判定ハル＋ブロック選択モードの原色ハイライト */}
       <Blocks
         blocks={allBlocks}
         selectedBlockId={props.selectedBlockId}
         hoveredBlockId={props.hoveredBlockId}
         obstructedIds={obstructed}
-        showLabels={props.viewMode === 'orbit'}
+        blockSelectMode={props.blockSelectMode && props.viewMode === 'orbit'}
         onHover={props.onHover}
         onSelect={props.onSelect}
       />
@@ -97,6 +122,7 @@ export function Scene(props: SceneProps) {
         flyKey={props.flyKey}
         orbitTarget={orbitTarget}
       />
+      <PerfProbe />
     </>
   );
 }

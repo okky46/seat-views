@@ -7,17 +7,15 @@
   "environment": "indoor",
   "floor": {
     "shape": "octagon",
-    "width": 80,
-    "depth": 80
+    "width": 86,
+    "depth": 86
   },
   "roofHeight": 28,
   "landmarkNotes": [
-    "正八角形(内径80m=対辺, 視線最長40m)",
-    "銅板葺きの大屋根(玉ねぎ型)＋擬宝珠",
-    "外周8本のH型RC柱",
-    "1階アリーナ＋1階スタンド＋2階スタンド",
-    "大型ビジョン",
-    "PA卓"
+    "正八角形(対辺約86m・視線最長40m)",
+    "1階席/2階席の2層・八角形各辺に沿う台形セクション",
+    "隅に入口(vomitory)",
+    "大型ビジョン・PA卓"
   ],
   "landmarks": [
     {
@@ -26,8 +24,8 @@
       "label": "大型ビジョン",
       "pos": [
         0,
-        8,
-        -43
+        7,
+        -16
       ],
       "size": [
         18,
@@ -42,27 +40,12 @@
       "pos": [
         0,
         1,
-        20
+        17
       ],
       "size": [
         7,
         2,
         4
-      ]
-    },
-    {
-      "id": "roof-apex",
-      "kind": "roof_edge",
-      "label": "大屋根頂部(擬宝珠)",
-      "pos": [
-        0,
-        28,
-        0
-      ],
-      "size": [
-        6,
-        4,
-        6
       ]
     },
     {
@@ -128,498 +111,722 @@
   ],
   "stands": [
     {
-      "id": "lower-s",
-      "name": "1階スタンド S",
+      "id": "l1-n",
+      "name": "1階スタンド 北",
       "kind": "fixed",
-      "blocks": [
-        {
-          "id": "L1-S",
-          "origin": [
-            0,
-            3.0,
-            0
-          ],
-          "facing": 180,
-          "rows": 12,
-          "seatsPerRow": 38,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.4,
-          "rowLabels": "numeric",
-          "seatNumbering": "center-out",
-          "color": "#ff4d8d",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 22.0,
-            "arcStartDeg": 339,
-            "arcEndDeg": 21
-          }
-        }
-      ]
-    },
-    {
-      "id": "lower-se",
-      "name": "1階スタンド SE",
-      "kind": "fixed",
-      "blocks": [
-        {
-          "id": "L1-SE",
-          "origin": [
-            0,
-            3.0,
-            0
-          ],
-          "facing": 225,
-          "rows": 12,
-          "seatsPerRow": 38,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.4,
-          "rowLabels": "numeric",
-          "seatNumbering": "center-out",
-          "color": "#fb923c",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 22.0,
-            "arcStartDeg": 24,
-            "arcEndDeg": 66
-          }
-        }
-      ]
-    },
-    {
-      "id": "lower-e",
-      "name": "1階スタンド E",
-      "kind": "fixed",
-      "blocks": [
-        {
-          "id": "L1-E",
-          "origin": [
-            0,
-            3.0,
-            0
-          ],
-          "facing": 270,
-          "rows": 12,
-          "seatsPerRow": 38,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.4,
-          "rowLabels": "numeric",
-          "seatNumbering": "center-out",
-          "color": "#22d3ee",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 22.0,
-            "arcStartDeg": 69,
-            "arcEndDeg": 111
-          }
-        }
-      ]
-    },
-    {
-      "id": "lower-ne",
-      "name": "1階スタンド NE",
-      "kind": "fixed",
-      "blocks": [
-        {
-          "id": "L1-NE",
-          "origin": [
-            0,
-            3.0,
-            0
-          ],
-          "facing": 315,
-          "rows": 12,
-          "seatsPerRow": 38,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.4,
-          "rowLabels": "numeric",
-          "seatNumbering": "center-out",
-          "color": "#a3e635",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 22.0,
-            "arcStartDeg": 114,
-            "arcEndDeg": 156
-          }
-        }
-      ]
-    },
-    {
-      "id": "lower-n",
-      "name": "1階スタンド N",
-      "kind": "fixed",
+      "tier": "L1",
+      "sectionColor": "#8a4433",
       "blocks": [
         {
           "id": "L1-N",
           "origin": [
-            0,
-            3.0,
-            0
+            0.0,
+            0.0,
+            -19.0
           ],
           "facing": 0,
-          "rows": 12,
-          "seatsPerRow": 38,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.4,
-          "rowLabels": "numeric",
-          "seatNumbering": "center-out",
-          "color": "#facc15",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 22.0,
-            "arcStartDeg": 159,
-            "arcEndDeg": 201
-          }
-        }
-      ]
-    },
-    {
-      "id": "lower-nw",
-      "name": "1階スタンド NW",
-      "kind": "fixed",
-      "blocks": [
-        {
-          "id": "L1-NW",
-          "origin": [
-            0,
-            3.0,
-            0
-          ],
-          "facing": 45,
-          "rows": 12,
-          "seatsPerRow": 38,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.4,
-          "rowLabels": "numeric",
-          "seatNumbering": "center-out",
-          "color": "#4ade80",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 22.0,
-            "arcStartDeg": 204,
-            "arcEndDeg": 246
-          }
-        }
-      ]
-    },
-    {
-      "id": "lower-w",
-      "name": "1階スタンド W",
-      "kind": "fixed",
-      "blocks": [
-        {
-          "id": "L1-W",
-          "origin": [
-            0,
-            3.0,
-            0
-          ],
-          "facing": 90,
-          "rows": 12,
-          "seatsPerRow": 38,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.4,
-          "rowLabels": "numeric",
-          "seatNumbering": "center-out",
-          "color": "#818cf8",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 22.0,
-            "arcStartDeg": 249,
-            "arcEndDeg": 291
-          }
-        }
-      ]
-    },
-    {
-      "id": "lower-sw",
-      "name": "1階スタンド SW",
-      "kind": "fixed",
-      "blocks": [
-        {
-          "id": "L1-SW",
-          "origin": [
-            0,
-            3.0,
-            0
-          ],
-          "facing": 135,
-          "rows": 12,
-          "seatsPerRow": 38,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.4,
-          "rowLabels": "numeric",
-          "seatNumbering": "center-out",
-          "color": "#e879f9",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 22.0,
-            "arcStartDeg": 294,
-            "arcEndDeg": 336
-          }
-        }
-      ]
-    },
-    {
-      "id": "upper-s",
-      "name": "2階スタンド S",
-      "kind": "fixed",
-      "blocks": [
-        {
-          "id": "L2-S",
-          "origin": [
-            0,
-            9.0,
-            0
-          ],
-          "facing": 180,
           "rows": 15,
-          "seatsPerRow": 62,
-          "rowPitch": 0.55,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.55,
-          "rowLabels": "numeric",
-          "seatNumbering": "center-out",
-          "color": "#ff4d8d",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 32.0,
-            "arcStartDeg": 339,
-            "arcEndDeg": 21
-          }
-        }
-      ]
-    },
-    {
-      "id": "upper-se",
-      "name": "2階スタンド SE",
-      "kind": "fixed",
-      "blocks": [
-        {
-          "id": "L2-SE",
-          "origin": [
-            0,
-            9.0,
-            0
+          "seatsPerRow": 50,
+          "seatsPerRowByRow": [
+            32,
+            33,
+            35,
+            36,
+            37,
+            38,
+            40,
+            41,
+            42,
+            44,
+            45,
+            46,
+            47,
+            49,
+            50
           ],
-          "facing": 225,
-          "rows": 15,
-          "seatsPerRow": 62,
-          "rowPitch": 0.55,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.55,
-          "rowLabels": "numeric",
+          "rowPitch": 0.78,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
           "seatNumbering": "center-out",
-          "color": "#fb923c",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 32.0,
-            "arcStartDeg": 24,
-            "arcEndDeg": 66
-          }
+          "tierId": "L1",
+          "color": "#facc15"
         }
       ]
     },
     {
-      "id": "upper-e",
-      "name": "2階スタンド E",
+      "id": "l2-n",
+      "name": "2階スタンド 北",
       "kind": "fixed",
-      "blocks": [
-        {
-          "id": "L2-E",
-          "origin": [
-            0,
-            9.0,
-            0
-          ],
-          "facing": 270,
-          "rows": 15,
-          "seatsPerRow": 62,
-          "rowPitch": 0.55,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.55,
-          "rowLabels": "numeric",
-          "seatNumbering": "center-out",
-          "color": "#22d3ee",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 32.0,
-            "arcStartDeg": 69,
-            "arcEndDeg": 111
-          }
-        }
-      ]
-    },
-    {
-      "id": "upper-ne",
-      "name": "2階スタンド NE",
-      "kind": "fixed",
-      "blocks": [
-        {
-          "id": "L2-NE",
-          "origin": [
-            0,
-            9.0,
-            0
-          ],
-          "facing": 315,
-          "rows": 15,
-          "seatsPerRow": 62,
-          "rowPitch": 0.55,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.55,
-          "rowLabels": "numeric",
-          "seatNumbering": "center-out",
-          "color": "#a3e635",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 32.0,
-            "arcStartDeg": 114,
-            "arcEndDeg": 156
-          }
-        }
-      ]
-    },
-    {
-      "id": "upper-n",
-      "name": "2階スタンド N",
-      "kind": "fixed",
+      "tier": "L2",
+      "sectionColor": "#7a3e30",
       "blocks": [
         {
           "id": "L2-N",
           "origin": [
-            0,
-            9.0,
-            0
+            0.0,
+            0.0,
+            -31.0
           ],
           "facing": 0,
-          "rows": 15,
-          "seatsPerRow": 62,
-          "rowPitch": 0.55,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.55,
-          "rowLabels": "numeric",
+          "rows": 17,
+          "seatsPerRow": 72,
+          "seatsPerRowByRow": [
+            52,
+            53,
+            54,
+            56,
+            57,
+            58,
+            60,
+            61,
+            62,
+            63,
+            64,
+            66,
+            67,
+            68,
+            70,
+            71,
+            72
+          ],
+          "rowPitch": 0.74,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
           "seatNumbering": "center-out",
-          "color": "#facc15",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 32.0,
-            "arcStartDeg": 159,
-            "arcEndDeg": 201
-          }
+          "tierId": "L2",
+          "color": "#facc15"
         }
       ]
     },
     {
-      "id": "upper-nw",
-      "name": "2階スタンド NW",
+      "id": "l1-ne",
+      "name": "1階スタンド 北東",
       "kind": "fixed",
+      "tier": "L1",
+      "sectionColor": "#8a4433",
       "blocks": [
         {
-          "id": "L2-NW",
+          "id": "L1-NE",
           "origin": [
-            0,
-            9.0,
-            0
+            13.44,
+            0.0,
+            -13.44
           ],
-          "facing": 45,
+          "facing": 315,
           "rows": 15,
-          "seatsPerRow": 62,
-          "rowPitch": 0.55,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.55,
-          "rowLabels": "numeric",
+          "seatsPerRow": 36,
+          "seatsPerRowByRow": [
+            24,
+            25,
+            26,
+            27,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            33,
+            34,
+            35,
+            36
+          ],
+          "rowPitch": 0.78,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
           "seatNumbering": "center-out",
-          "color": "#4ade80",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 32.0,
-            "arcStartDeg": 204,
-            "arcEndDeg": 246
-          }
+          "tierId": "L1",
+          "color": "#a3e635"
         }
       ]
     },
     {
-      "id": "upper-w",
-      "name": "2階スタンド W",
+      "id": "l2-ne",
+      "name": "2階スタンド 北東",
       "kind": "fixed",
+      "tier": "L2",
+      "sectionColor": "#7a3e30",
       "blocks": [
         {
-          "id": "L2-W",
+          "id": "L2-NE",
           "origin": [
-            0,
-            9.0,
-            0
+            21.92,
+            0.0,
+            -21.92
           ],
-          "facing": 90,
-          "rows": 15,
-          "seatsPerRow": 62,
-          "rowPitch": 0.55,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.55,
-          "rowLabels": "numeric",
+          "facing": 315,
+          "rows": 17,
+          "seatsPerRow": 54,
+          "seatsPerRowByRow": [
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "rowPitch": 0.74,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
           "seatNumbering": "center-out",
-          "color": "#818cf8",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 32.0,
-            "arcStartDeg": 249,
-            "arcEndDeg": 291
-          }
+          "tierId": "L2",
+          "color": "#a3e635"
         }
       ]
     },
     {
-      "id": "upper-sw",
-      "name": "2階スタンド SW",
+      "id": "l1-e",
+      "name": "1階スタンド 東",
       "kind": "fixed",
+      "tier": "L1",
+      "sectionColor": "#8a4433",
+      "blocks": [
+        {
+          "id": "L1-E",
+          "origin": [
+            19.0,
+            0.0,
+            0.0
+          ],
+          "facing": 270,
+          "rows": 15,
+          "seatsPerRow": 50,
+          "seatsPerRowByRow": [
+            32,
+            33,
+            35,
+            36,
+            37,
+            38,
+            40,
+            41,
+            42,
+            44,
+            45,
+            46,
+            47,
+            49,
+            50
+          ],
+          "rowPitch": 0.78,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
+          "seatNumbering": "center-out",
+          "tierId": "L1",
+          "color": "#22d3ee"
+        }
+      ]
+    },
+    {
+      "id": "l2-e",
+      "name": "2階スタンド 東",
+      "kind": "fixed",
+      "tier": "L2",
+      "sectionColor": "#7a3e30",
+      "blocks": [
+        {
+          "id": "L2-E",
+          "origin": [
+            31.0,
+            0.0,
+            0.0
+          ],
+          "facing": 270,
+          "rows": 17,
+          "seatsPerRow": 72,
+          "seatsPerRowByRow": [
+            52,
+            53,
+            54,
+            56,
+            57,
+            58,
+            60,
+            61,
+            62,
+            63,
+            64,
+            66,
+            67,
+            68,
+            70,
+            71,
+            72
+          ],
+          "rowPitch": 0.74,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
+          "seatNumbering": "center-out",
+          "tierId": "L2",
+          "color": "#22d3ee"
+        }
+      ]
+    },
+    {
+      "id": "l1-se",
+      "name": "1階スタンド 南東",
+      "kind": "fixed",
+      "tier": "L1",
+      "sectionColor": "#8a4433",
+      "blocks": [
+        {
+          "id": "L1-SE",
+          "origin": [
+            13.44,
+            0.0,
+            13.44
+          ],
+          "facing": 225,
+          "rows": 15,
+          "seatsPerRow": 36,
+          "seatsPerRowByRow": [
+            24,
+            25,
+            26,
+            27,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            33,
+            34,
+            35,
+            36
+          ],
+          "rowPitch": 0.78,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
+          "seatNumbering": "center-out",
+          "tierId": "L1",
+          "color": "#4ade80"
+        }
+      ]
+    },
+    {
+      "id": "l2-se",
+      "name": "2階スタンド 南東",
+      "kind": "fixed",
+      "tier": "L2",
+      "sectionColor": "#7a3e30",
+      "blocks": [
+        {
+          "id": "L2-SE",
+          "origin": [
+            21.92,
+            0.0,
+            21.92
+          ],
+          "facing": 225,
+          "rows": 17,
+          "seatsPerRow": 54,
+          "seatsPerRowByRow": [
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "rowPitch": 0.74,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
+          "seatNumbering": "center-out",
+          "tierId": "L2",
+          "color": "#4ade80"
+        }
+      ]
+    },
+    {
+      "id": "l1-s",
+      "name": "1階スタンド 南",
+      "kind": "fixed",
+      "tier": "L1",
+      "sectionColor": "#8a4433",
+      "blocks": [
+        {
+          "id": "L1-S",
+          "origin": [
+            0.0,
+            0.0,
+            19.0
+          ],
+          "facing": 180,
+          "rows": 15,
+          "seatsPerRow": 50,
+          "seatsPerRowByRow": [
+            32,
+            33,
+            35,
+            36,
+            37,
+            38,
+            40,
+            41,
+            42,
+            44,
+            45,
+            46,
+            47,
+            49,
+            50
+          ],
+          "rowPitch": 0.78,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
+          "seatNumbering": "center-out",
+          "tierId": "L1",
+          "color": "#ff4d8d"
+        }
+      ]
+    },
+    {
+      "id": "l2-s",
+      "name": "2階スタンド 南",
+      "kind": "fixed",
+      "tier": "L2",
+      "sectionColor": "#7a3e30",
+      "blocks": [
+        {
+          "id": "L2-S",
+          "origin": [
+            0.0,
+            0.0,
+            31.0
+          ],
+          "facing": 180,
+          "rows": 17,
+          "seatsPerRow": 72,
+          "seatsPerRowByRow": [
+            52,
+            53,
+            54,
+            56,
+            57,
+            58,
+            60,
+            61,
+            62,
+            63,
+            64,
+            66,
+            67,
+            68,
+            70,
+            71,
+            72
+          ],
+          "rowPitch": 0.74,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
+          "seatNumbering": "center-out",
+          "tierId": "L2",
+          "color": "#ff4d8d"
+        }
+      ]
+    },
+    {
+      "id": "l1-sw",
+      "name": "1階スタンド 南西",
+      "kind": "fixed",
+      "tier": "L1",
+      "sectionColor": "#8a4433",
+      "blocks": [
+        {
+          "id": "L1-SW",
+          "origin": [
+            -13.44,
+            0.0,
+            13.44
+          ],
+          "facing": 135,
+          "rows": 15,
+          "seatsPerRow": 36,
+          "seatsPerRowByRow": [
+            24,
+            25,
+            26,
+            27,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            33,
+            34,
+            35,
+            36
+          ],
+          "rowPitch": 0.78,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
+          "seatNumbering": "center-out",
+          "tierId": "L1",
+          "color": "#e879f9"
+        }
+      ]
+    },
+    {
+      "id": "l2-sw",
+      "name": "2階スタンド 南西",
+      "kind": "fixed",
+      "tier": "L2",
+      "sectionColor": "#7a3e30",
       "blocks": [
         {
           "id": "L2-SW",
           "origin": [
-            0,
-            9.0,
-            0
+            -21.92,
+            0.0,
+            21.92
           ],
           "facing": 135,
-          "rows": 15,
-          "seatsPerRow": 62,
-          "rowPitch": 0.55,
-          "seatPitch": 0.5,
-          "riserPerRow": 0.55,
-          "rowLabels": "numeric",
+          "rows": 17,
+          "seatsPerRow": 54,
+          "seatsPerRowByRow": [
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "rowPitch": 0.74,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
           "seatNumbering": "center-out",
-          "color": "#e879f9",
-          "curve": {
-            "centerX": 0,
-            "centerZ": 0,
-            "radius": 32.0,
-            "arcStartDeg": 294,
-            "arcEndDeg": 336
-          }
+          "tierId": "L2",
+          "color": "#e879f9"
+        }
+      ]
+    },
+    {
+      "id": "l1-w",
+      "name": "1階スタンド 西",
+      "kind": "fixed",
+      "tier": "L1",
+      "sectionColor": "#8a4433",
+      "blocks": [
+        {
+          "id": "L1-W",
+          "origin": [
+            -19.0,
+            0.0,
+            0.0
+          ],
+          "facing": 90,
+          "rows": 15,
+          "seatsPerRow": 50,
+          "seatsPerRowByRow": [
+            32,
+            33,
+            35,
+            36,
+            37,
+            38,
+            40,
+            41,
+            42,
+            44,
+            45,
+            46,
+            47,
+            49,
+            50
+          ],
+          "rowPitch": 0.78,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
+          "seatNumbering": "center-out",
+          "tierId": "L1",
+          "color": "#818cf8"
+        }
+      ]
+    },
+    {
+      "id": "l2-w",
+      "name": "2階スタンド 西",
+      "kind": "fixed",
+      "tier": "L2",
+      "sectionColor": "#7a3e30",
+      "blocks": [
+        {
+          "id": "L2-W",
+          "origin": [
+            -31.0,
+            0.0,
+            0.0
+          ],
+          "facing": 90,
+          "rows": 17,
+          "seatsPerRow": 72,
+          "seatsPerRowByRow": [
+            52,
+            53,
+            54,
+            56,
+            57,
+            58,
+            60,
+            61,
+            62,
+            63,
+            64,
+            66,
+            67,
+            68,
+            70,
+            71,
+            72
+          ],
+          "rowPitch": 0.74,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
+          "seatNumbering": "center-out",
+          "tierId": "L2",
+          "color": "#818cf8"
+        }
+      ]
+    },
+    {
+      "id": "l1-nw",
+      "name": "1階スタンド 北西",
+      "kind": "fixed",
+      "tier": "L1",
+      "sectionColor": "#8a4433",
+      "blocks": [
+        {
+          "id": "L1-NW",
+          "origin": [
+            -13.44,
+            0.0,
+            -13.44
+          ],
+          "facing": 45,
+          "rows": 15,
+          "seatsPerRow": 36,
+          "seatsPerRowByRow": [
+            24,
+            25,
+            26,
+            27,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            33,
+            34,
+            35,
+            36
+          ],
+          "rowPitch": 0.78,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
+          "seatNumbering": "center-out",
+          "tierId": "L1",
+          "color": "#34d399"
+        }
+      ]
+    },
+    {
+      "id": "l2-nw",
+      "name": "2階スタンド 北西",
+      "kind": "fixed",
+      "tier": "L2",
+      "sectionColor": "#7a3e30",
+      "blocks": [
+        {
+          "id": "L2-NW",
+          "origin": [
+            -21.92,
+            0.0,
+            -21.92
+          ],
+          "facing": 45,
+          "rows": 17,
+          "seatsPerRow": 54,
+          "seatsPerRowByRow": [
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "rowPitch": 0.74,
+          "seatPitch": 0.44,
+          "riserPerRow": 0,
+          "rowLabels": "alpha",
+          "seatNumbering": "center-out",
+          "tierId": "L2",
+          "color": "#34d399"
         }
       ]
     }
@@ -633,29 +840,29 @@
         "origin": [
           0,
           0,
-          -38
+          -12.0
         ],
         "width": 22,
-        "depth": 10,
+        "depth": 7,
         "height": 1.5
       },
       "runway": {
         "path": [
           [
             0,
-            -33
+            -8.0
           ],
           [
             0,
-            -4
+            12.0
           ]
         ],
-        "width": 4,
+        "width": 3,
         "height": 1.5,
         "centerStage": {
           "at": [
             0,
-            -4
+            12.0
           ],
           "width": 7,
           "depth": 7
@@ -664,7 +871,7 @@
       "micCenter": [
         0,
         1.5,
-        -36
+        -11.0
       ],
       "performerPresets": [
         {
@@ -673,7 +880,7 @@
           "pos": [
             0,
             1.5,
-            -36
+            -12.0
           ]
         },
         {
@@ -682,7 +889,7 @@
           "pos": [
             -9,
             1.5,
-            -36
+            -12.0
           ]
         },
         {
@@ -691,7 +898,7 @@
           "pos": [
             9,
             1.5,
-            -36
+            -12.0
           ]
         },
         {
@@ -700,20 +907,17 @@
           "pos": [
             0,
             1.5,
-            -4
+            12.0
           ]
         }
       ],
       "arenaLayoutId": "arena_north_runway",
       "confidence": "estimated",
-      "notes": "武道館ライブは北ブロック側にステージ設置が定番。南スタンドが正面。北・北東・北西は未使用になることも。デフォルト。",
+      "notes": "北エンド＋センター花道。※今回の参照(全体座席図)には無い構成。別の参照画像で精緻化予定(confidence=estimated)。",
       "obstructedBlockIds": [
-        "L1-N",
-        "L2-N",
-        "L1-NE",
-        "L2-NE",
-        "L1-NW",
-        "L2-NW"
+        "l2-n",
+        "l2-ne",
+        "l2-nw"
       ],
       "sources": [
         "『日本武道館 ライブ』参加者報告(北側ステージ/南が正面)。FR-08 最頻構成"
@@ -727,16 +931,16 @@
         "origin": [
           0,
           0,
-          -38
+          -12.0
         ],
         "width": 22,
-        "depth": 10,
+        "depth": 7,
         "height": 1.5
       },
       "micCenter": [
         0,
         1.5,
-        -36
+        -11.0
       ],
       "performerPresets": [
         {
@@ -745,7 +949,7 @@
           "pos": [
             0,
             1.5,
-            -36
+            -12.0
           ]
         },
         {
@@ -754,7 +958,7 @@
           "pos": [
             -9,
             1.5,
-            -36
+            -12.0
           ]
         },
         {
@@ -763,23 +967,20 @@
           "pos": [
             9,
             1.5,
-            -36
+            -12.0
           ]
         }
       ],
       "arenaLayoutId": "arena_north_end",
       "confidence": "estimated",
-      "notes": "花道を組まない北側エンド。",
+      "notes": "北エンドステージ(花道なし)。運用者提供の全体座席図(livehis.com)に準拠して作り直し。ステージはアリーナ床北端に配置。デフォルト。",
       "obstructedBlockIds": [
-        "L1-N",
-        "L2-N",
-        "L1-NE",
-        "L2-NE",
-        "L1-NW",
-        "L2-NW"
+        "l2-n",
+        "l2-ne",
+        "l2-nw"
       ],
       "sources": [
-        "参加者報告からの推定"
+        "運用者提供の参照座席図: 日本武道館 全体座席図(https://www.livehis.com/seat/seat2_budokan.html)。八角形2層+北エンド+アリーナA〜Zを視覚転写"
       ]
     },
     {
@@ -850,7 +1051,7 @@
       ],
       "arenaLayoutId": "arena_center",
       "confidence": "estimated",
-      "notes": "会場中央にステージ。八角形の全方位から囲む武道館名物構成。",
+      "notes": "会場中央にステージ。八角形の全方位から囲む武道館名物構成。 ※今回の参照(全体座席図)には無い構成。別の参照画像で精緻化予定(confidence=estimated)。 ※今回の参照(全体座席図)には無い構成。別の参照画像で精緻化予定(confidence=estimated)。",
       "sources": [
         "参加者報告からの推定"
       ]
@@ -861,146 +1062,419 @@
       "id": "arena_north_runway",
       "blocks": [
         {
-          "id": "A-L",
+          "id": "AL1",
           "origin": [
-            -3.0,
+            -7.2,
             0.0,
-            -28
+            -7.0
           ],
           "facing": 180,
-          "rows": 9,
-          "seatsPerRow": 30,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
           "riserPerRow": 0,
           "rowLabels": "numeric",
           "seatNumbering": "ltr",
-          "color": "#f472b6"
+          "color": "#f59e0b"
         },
         {
-          "id": "A-R",
+          "id": "AL2",
           "origin": [
-            3.0,
+            -10.6,
             0.0,
-            -28
+            -7.0
           ],
           "facing": 180,
-          "rows": 9,
-          "seatsPerRow": 30,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
-          "riserPerRow": 0,
-          "rowLabels": "numeric",
-          "seatNumbering": "rtl",
-          "color": "#38bdf8"
-        },
-        {
-          "id": "B-L",
-          "origin": [
-            -3.0,
-            0.0,
-            -18
-          ],
-          "facing": 180,
-          "rows": 9,
-          "seatsPerRow": 30,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
           "riserPerRow": 0,
           "rowLabels": "numeric",
           "seatNumbering": "ltr",
-          "color": "#fb7185"
+          "color": "#f59e0b"
         },
         {
-          "id": "B-R",
+          "id": "AL3",
           "origin": [
-            3.0,
+            -14.0,
             0.0,
-            -18
+            -7.0
           ],
           "facing": 180,
-          "rows": 9,
-          "seatsPerRow": 30,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
-          "riserPerRow": 0,
-          "rowLabels": "numeric",
-          "seatNumbering": "rtl",
-          "color": "#60a5fa"
-        },
-        {
-          "id": "C-L",
-          "origin": [
-            -3.0,
-            0.0,
-            -8
-          ],
-          "facing": 180,
-          "rows": 9,
-          "seatsPerRow": 30,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
           "riserPerRow": 0,
           "rowLabels": "numeric",
           "seatNumbering": "ltr",
-          "color": "#f9a8d4"
+          "color": "#f59e0b"
         },
         {
-          "id": "C-R",
+          "id": "AL4",
           "origin": [
-            3.0,
+            -17.4,
             0.0,
-            -8
+            -7.0
           ],
           "facing": 180,
-          "rows": 9,
-          "seatsPerRow": 30,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
-          "riserPerRow": 0,
-          "rowLabels": "numeric",
-          "seatNumbering": "rtl",
-          "color": "#7dd3fc"
-        },
-        {
-          "id": "D-L",
-          "origin": [
-            -3.0,
-            0.0,
-            2
-          ],
-          "facing": 180,
-          "rows": 9,
-          "seatsPerRow": 30,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
           "riserPerRow": 0,
           "rowLabels": "numeric",
           "seatNumbering": "ltr",
-          "color": "#fda4af"
+          "color": "#f59e0b"
         },
         {
-          "id": "D-R",
+          "id": "AL5",
           "origin": [
-            3.0,
+            -20.8,
             0.0,
-            2
+            -7.0
           ],
           "facing": 180,
-          "rows": 9,
-          "seatsPerRow": 30,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "AR1",
+          "origin": [
+            7.2,
+            0.0,
+            -7.0
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
           "riserPerRow": 0,
           "rowLabels": "numeric",
           "seatNumbering": "rtl",
-          "color": "#93c5fd"
+          "color": "#f59e0b"
+        },
+        {
+          "id": "AR2",
+          "origin": [
+            10.6,
+            0.0,
+            -7.0
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "AR3",
+          "origin": [
+            14.0,
+            0.0,
+            -7.0
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "AR4",
+          "origin": [
+            17.4,
+            0.0,
+            -7.0
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "AR5",
+          "origin": [
+            20.8,
+            0.0,
+            -7.0
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "BL1",
+          "origin": [
+            -7.2,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "BL2",
+          "origin": [
+            -10.6,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "BL3",
+          "origin": [
+            -14.0,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "BL4",
+          "origin": [
+            -17.4,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "BL5",
+          "origin": [
+            -20.8,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "BR1",
+          "origin": [
+            7.2,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "BR2",
+          "origin": [
+            10.6,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "BR3",
+          "origin": [
+            14.0,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "BR4",
+          "origin": [
+            17.4,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "BR5",
+          "origin": [
+            20.8,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "CL1",
+          "origin": [
+            -7.2,
+            0.0,
+            10.0
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "CL2",
+          "origin": [
+            -10.6,
+            0.0,
+            10.0
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "ltr",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "CR1",
+          "origin": [
+            7.2,
+            0.0,
+            10.0
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "CR2",
+          "origin": [
+            10.6,
+            0.0,
+            10.0
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 7,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "rtl",
+          "color": "#f59e0b"
         }
       ],
       "confidence": "estimated",
       "sources": [
-        "北側エンドステージ＋センター花道。参加者報告(ライブ時は北側にステージ)＋アリーナはアルファベット＋数字のブロック割り。中央を花道で分割"
-      ]
+        "花道あり(画像外・estimated)。中央レーンを空けL/R分割。別参照で精緻化予定"
+      ],
+      "sectionColor": "#3f434d"
     },
     {
       "id": "arena_north_end",
@@ -1008,76 +1482,451 @@
         {
           "id": "A",
           "origin": [
-            0,
+            -15.3,
             0.0,
-            -28
+            -7.0
           ],
           "facing": 180,
-          "rows": 9,
-          "seatsPerRow": 64,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
           "riserPerRow": 0,
           "rowLabels": "numeric",
           "seatNumbering": "center-out",
-          "color": "#f472b6"
+          "color": "#f59e0b"
         },
         {
           "id": "B",
           "origin": [
-            0,
+            -11.9,
             0.0,
-            -18
+            -7.0
           ],
           "facing": 180,
-          "rows": 9,
-          "seatsPerRow": 64,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
           "riserPerRow": 0,
           "rowLabels": "numeric",
           "seatNumbering": "center-out",
-          "color": "#fb7185"
+          "color": "#f59e0b"
         },
         {
           "id": "C",
           "origin": [
-            0,
+            -8.5,
             0.0,
-            -8
+            -7.0
           ],
           "facing": 180,
-          "rows": 9,
-          "seatsPerRow": 64,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
           "riserPerRow": 0,
           "rowLabels": "numeric",
           "seatNumbering": "center-out",
-          "color": "#38bdf8"
+          "color": "#f59e0b"
         },
         {
           "id": "D",
           "origin": [
-            0,
+            -5.1,
             0.0,
-            2
+            -7.0
           ],
           "facing": 180,
-          "rows": 9,
-          "seatsPerRow": 64,
-          "rowPitch": 0.85,
-          "seatPitch": 0.5,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
           "riserPerRow": 0,
           "rowLabels": "numeric",
           "seatNumbering": "center-out",
-          "color": "#60a5fa"
+          "color": "#f59e0b"
+        },
+        {
+          "id": "E",
+          "origin": [
+            -1.7,
+            0.0,
+            -7.0
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "F",
+          "origin": [
+            1.7,
+            0.0,
+            -7.0
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "G",
+          "origin": [
+            5.1,
+            0.0,
+            -7.0
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "H",
+          "origin": [
+            8.5,
+            0.0,
+            -7.0
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "I",
+          "origin": [
+            11.9,
+            0.0,
+            -7.0
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "J",
+          "origin": [
+            15.3,
+            0.0,
+            -7.0
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "K",
+          "origin": [
+            -15.3,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "L",
+          "origin": [
+            -11.9,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "M",
+          "origin": [
+            -8.5,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "N",
+          "origin": [
+            -5.1,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "O",
+          "origin": [
+            -1.7,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "P",
+          "origin": [
+            1.7,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "Q",
+          "origin": [
+            5.1,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "R",
+          "origin": [
+            8.5,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "S",
+          "origin": [
+            11.9,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "T",
+          "origin": [
+            15.3,
+            0.0,
+            1.5
+          ],
+          "facing": 180,
+          "rows": 11,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "U",
+          "origin": [
+            -8.5,
+            0.0,
+            10.0
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "V",
+          "origin": [
+            -5.1,
+            0.0,
+            10.0
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "W",
+          "origin": [
+            -1.7,
+            0.0,
+            10.0
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "X",
+          "origin": [
+            1.7,
+            0.0,
+            10.0
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "Y",
+          "origin": [
+            5.1,
+            0.0,
+            10.0
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "Z",
+          "origin": [
+            8.5,
+            0.0,
+            10.0
+          ],
+          "facing": 180,
+          "rows": 9,
+          "seatsPerRow": 8,
+          "rowPitch": 0.8,
+          "seatPitch": 0.45,
+          "riserPerRow": 0,
+          "rowLabels": "numeric",
+          "seatNumbering": "center-out",
+          "color": "#f59e0b"
         }
       ],
       "confidence": "estimated",
       "sources": [
-        "北側エンド(花道なし)。参加者報告からの推定"
-      ]
+        "全体座席図(livehis.com)のアリーナ A〜J/K〜T/U〜Z を転写。ステージ直下から中央へ。各ブロック席数は近似"
+      ],
+      "sectionColor": "#3f434d"
     },
     {
       "id": "arena_center",
@@ -1091,7 +1940,7 @@
           ],
           "facing": 0,
           "rows": 11,
-          "seatsPerRow": 60,
+          "seatsPerRow": 42,
           "rowPitch": 0.85,
           "seatPitch": 0.5,
           "riserPerRow": 0,
@@ -1108,7 +1957,7 @@
           ],
           "facing": 180,
           "rows": 11,
-          "seatsPerRow": 60,
+          "seatsPerRow": 42,
           "rowPitch": 0.85,
           "seatPitch": 0.5,
           "riserPerRow": 0,
@@ -1125,7 +1974,7 @@
           ],
           "facing": 270,
           "rows": 11,
-          "seatsPerRow": 60,
+          "seatsPerRow": 42,
           "rowPitch": 0.85,
           "seatPitch": 0.5,
           "riserPerRow": 0,
@@ -1142,7 +1991,7 @@
           ],
           "facing": 90,
           "rows": 11,
-          "seatsPerRow": 60,
+          "seatsPerRow": 42,
           "rowPitch": 0.85,
           "seatPitch": 0.5,
           "riserPerRow": 0,
@@ -1157,36 +2006,45 @@
       ]
     }
   ],
-  "defaultStagePatternId": "north_end_runway",
+  "defaultStagePatternId": "north_end",
   "dataMeta": {
     "dimensionSources": [
       {
         "field": "floor",
-        "source": "建築資料:15,000人収容/視線最長40m/内径80mの正八角形",
-        "confidence": "official"
-      },
-      {
-        "field": "capacity",
-        "source": "公式:最大座席数14,501席。大道場床面積2,551.48㎡",
-        "confidence": "official"
-      },
-      {
-        "field": "roofHeight",
-        "source": "銅板葺き大屋根の八角形。棟高は推定28m",
+        "source": "建築資料:視線最長40m/正八角形。対辺は俯瞰オーバーレイ+キャパで86mにキャリブレーション",
         "confidence": "estimated"
       },
       {
+        "field": "capacity",
+        "source": "公式:最大14,501席。大道場床面積2,551.48㎡",
+        "confidence": "official"
+      },
+      {
         "field": "stands",
-        "source": "8方位(北〜北西)×2段(1階/2階)の湾曲リングで近似。列数・席数は公表キャパ±10%突合を満たすよう推定(参加者報告:列はA〜KでI欠番=10列前後/南が正面)",
+        "source": "運用者提供の全体座席図(livehis.com)を視覚転写。8面×2層(1階/2階)台形。列数・列毎席数は近似(estimated)",
         "confidence": "estimated"
       },
       {
         "field": "arenaLayouts",
-        "source": "1階アリーナの配置はステージパターン(北エンド/中央)＋参加者報告からの推定",
+        "source": "同図のアリーナ A〜Z を転写(北エンド)。ステージはアリーナ床北端。花道/センターは図外のためestimated保持",
         "confidence": "estimated"
       }
     ],
-    "lastReviewed": "2026-07-20",
+    "lastReviewed": "2026-07-21",
     "disclaimer": true
-  }
+  },
+  "tiers": [
+    {
+      "id": "L1",
+      "label": "1階席(Lower)",
+      "baseHeight": 2.4,
+      "riserPerRow": 0.42
+    },
+    {
+      "id": "L2",
+      "label": "2階席(Upper)",
+      "baseHeight": 8.6,
+      "riserPerRow": 0.5
+    }
+  ]
 }

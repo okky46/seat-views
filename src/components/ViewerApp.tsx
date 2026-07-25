@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import * as THREE from 'three';
 import { Canvas } from '@react-three/fiber';
 import type { Venue } from '@/data/schema/venue';
 import type { BinocularsData } from '@/data/schema/binoculars';
@@ -87,6 +88,14 @@ export default function ViewerApp({
   const [previewMag, setPreviewMag] = useState<number | null>(null);
   const [flyKey, setFlyKey] = useState(0);
   const [hoveredBlockId, setHoveredBlockId] = useState<string | undefined>();
+  // ブロック選択モード（俯瞰で原色の色分け＋ラベルを出す）。通常はリアル表示（FR-13）
+  const [blockSelectMode, setBlockSelectMode] = useState(
+    () => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('blockselect') === '1',
+  );
+  // 初期URLで1度だけ判定（URL同期でクエリが書き換わる前の値を保持）。NFR-01 計測・デバッグ用
+  const [debugMode] = useState(
+    () => typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debugperf'),
+  );
 
   const [binocOpen, setBinocOpen] = useState(false);
   const [tab, setTab] = useState<Tab>('seat');
@@ -94,6 +103,18 @@ export default function ViewerApp({
   const [toast, setToast] = useState<string | null>(null);
   const [onboard, setOnboard] = useState(false);
   const [restoreHidden, setRestoreHidden] = useState(false);
+
+  // 描画統計HUD（?debugperf 指定時のみ。NFR-01 計測用）
+  const [perf, setPerf] = useState<{ calls: number; triangles: number } | null>(null);
+  useEffect(() => {
+    if (!debugMode) return;
+    const t = setInterval(() => {
+      const p = (window as unknown as { __seatviewPerf?: { calls: number; triangles: number } })
+        .__seatviewPerf;
+      if (p) setPerf({ ...p });
+    }, 400);
+    return () => clearInterval(t);
+  }, []);
 
   // 演者位置
   const performerPos: Vec3 = useMemo(() => {
@@ -213,6 +234,7 @@ export default function ViewerApp({
   // 初回オンボーディング
   useEffect(() => {
     try {
+      if (debugMode) return;
       if (!localStorage.getItem('seatview:onboarded')) setOnboard(true);
     } catch {
       /* ignore */
@@ -292,7 +314,12 @@ export default function ViewerApp({
         <Canvas
           camera={{ position: [0, 70, 95], fov: 50, near: 0.1, far: 2000 }}
           dpr={[1, 1.8]}
-          gl={{ antialias: true, powerPreference: 'high-performance' }}
+          gl={{
+            antialias: true,
+            powerPreference: 'high-performance',
+            toneMapping: THREE.ACESFilmicToneMapping,
+            toneMappingExposure: 1.5,
+          }}
         >
           <Scene
             model={model}
@@ -312,6 +339,7 @@ export default function ViewerApp({
             flyKey={flyKey}
             selectedBlockId={blockId}
             hoveredBlockId={hoveredBlockId}
+            blockSelectMode={blockSelectMode}
             onHover={setHoveredBlockId}
             onSelect={onSelectBlock}
             performerPos={performerPos}
@@ -343,6 +371,19 @@ export default function ViewerApp({
             </button>
           </div>
         </div>
+
+        {/* ブロック選択モードのトグル（俯瞰のみ）。原色の色分け=選択用、通常はリアル表示 */}
+        {viewMode === 'orbit' && (
+          <div className="blockmode-ctl">
+            <button
+              className={`chip ${blockSelectMode ? 'is-on' : ''}`}
+              onClick={() => setBlockSelectMode((v) => !v)}
+              aria-pressed={blockSelectMode}
+            >
+              {blockSelectMode ? 'リアル表示に戻す' : 'ブロックを選ぶ'}
+            </button>
+          </div>
+        )}
 
         {/* 見え方HUD（座席視点かつ計測あり） */}
         {viewMode === 'seat' && measurement && (
@@ -376,6 +417,19 @@ export default function ViewerApp({
         )}
 
         {toast && <div className="toast">{toast}</div>}
+
+        {perf && (
+          <div
+            id="perfhud"
+            style={{
+              position: 'absolute', top: 8, right: 8, zIndex: 6,
+              background: 'rgba(0,0,0,0.7)', color: '#9be7ff', font: '12px monospace',
+              padding: '4px 8px', borderRadius: 6, pointerEvents: 'none',
+            }}
+          >
+            draw calls: {perf.calls} / triangles: {perf.triangles.toLocaleString()}
+          </div>
+        )}
       </div>
 
       {/* ボトムシート */}
@@ -474,7 +528,7 @@ export default function ViewerApp({
         <BinocularsPanel data={binoculars} rec={measurement.binocular} onClose={() => setBinocOpen(false)} />
       )}
 
-      {onboard && (
+      {onboard && !debugMode && (
         <div className="onboard" onClick={dismissOnboard}>
           <div className="onboard__card">
             <div className="onboard__title">{copy.siteName}</div>
